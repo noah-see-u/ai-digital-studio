@@ -27,7 +27,7 @@ def restaurant(slug, d):
         "sushi": f'<span class="wordmark-symbol" aria-hidden="true">{d["local"]}</span>',
         "coffee": '<span class="wordmark-symbol" aria-hidden="true">W</span>',
     }
-    preview = menu_page(slug, d, 0)
+    preview = menu_page(slug, d, 0, limit=2)
     preview_caption = t("Sample menu", "餐牌樣本")
     buttons = f'<button type="button" data-filter="all" aria-pressed="true">{t("All","全部")}</button>'
     buttons += "".join(f'<button type="button" data-filter="{i}" aria-pressed="false">{t(*category) if slug == "cha" else escape(category[0])}</button>' for i,category in enumerate(d["categories"]))
@@ -67,7 +67,7 @@ def menu_item_label(slug, name, local):
         return f'{escape(name)} <span class="menu-japanese" lang="ja">{escape(local)}</span>'
     return escape(name)
 
-def menu_page(slug, data, category):
+def menu_page(slug, data, category, limit=None):
     mark = {"cha": "翠", "sushi": "絹", "coffee": "W"}[slug]
     if category is None:
         local = data["local"]
@@ -92,10 +92,11 @@ def menu_page(slug, data, category):
     if slug == "sushi":
         japanese = ("握り", "小皿料理", "お飲み物")[category]
         label += f' <span class="menu-japanese" lang="ja">{japanese}</span>'
+    entries = [item for item in data["items"] if item[0] == category][:limit]
     rows = "".join(
         f'<li><span>{menu_item_label(slug, name, local)}</span>'
         f'<strong>{data["currency"]}{price}</strong></li>'
-        for group, name, local, _, _, price in data["items"] if group == category
+        for _, name, local, _, _, price in entries
     )
     return f'<div class="menu-face menu-{slug}"><h3>{label}</h3><ul>{rows}</ul></div>'
 
@@ -117,7 +118,7 @@ def studio():
           <canvas width="880" height="704" hidden aria-hidden="true"></canvas>
         </div>"""
         print_label = bilingual("Large-print menu", "大字餐牌" if slug == "cha" else "")
-        panels += f'<div class="rendered-book" data-menu-model="{slug}"{" hidden" if i else ""}>{image}<div class="book-readable"><p class="book-print-label">{print_label}</p>{spreads}</div></div>'
+        panels += f'<div class="rendered-book" data-menu-model="{slug}"{" hidden" if i else ""}>{image}<div class="book-readable"><div class="book-reader-heading"><p class="book-print-label">{print_label}</p><a class="full-menu-link" href="{slug}/index.html#menu">{bilingual("Full menu", "完整餐牌" if slug == "cha" else "")}</a></div>{spreads}</div></div>'
         options += f'<button type="button" data-menu-choice="{slug}" aria-pressed="{str(i == 0).lower()}">{escape(d["name"])}</button>'
         cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true"><img src="assets/{asset}-book/00.jpg" width="880" height="704" alt=""></div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
@@ -127,9 +128,9 @@ def studio():
   <div class="shell studio-intro">
     <div class="stage-copy">
       <p class="eyebrow">Hospitality web design</p>
-      <h1>Three places.<br><em>Three ways<br>to welcome.</em></h1>
-      <p class="lead">Open a sample menu and turn its pages, then explore the full restaurant website demos.</p>
-      <a class="stage-link" href="#work">Explore the demos</a>
+      <h1>Restaurant menus<br><em>made to explore.</em></h1>
+      <p class="lead">Explore three restaurant concepts through interactive menu books and read the full menus in large type.</p>
+      <a class="stage-link" href="#work">View restaurant demos</a>
     </div>
     <div class="menu-viewer">
       <div class="menu-toolbar" role="group" aria-label="Choose a sample menu" data-menu-toolbar hidden>{options}</div>
@@ -137,14 +138,14 @@ def studio():
         <button type="button" data-menu-prev aria-label="Previous page" disabled>Previous</button>
         <button type="button" data-menu-next aria-label="Open menu">Open menu</button>
         <span class="book-position" data-menu-position>Cover</span>
-        <p>Swipe or drag to turn pages · Prices in AUD</p>
+        <p>Swipe or drag the sample booklet. All prices are in AUD.</p>
       </div>
       <div class="stage-art" data-menu-stage>{panels}</div>
       <p class="sr-only" role="status" data-menu-view-status></p>
     </div>
   </div>
 </section>
-<section id="work" class="work shell"><h2 class="eyebrow work-label">Selected work</h2><div class="projects">{cards}</div></section></main>
+<section id="work" class="work shell"><div class="work-heading"><h2 class="eyebrow work-label">Selected work</h2><p>Explore each restaurant’s menu, visit information and table enquiry demo.</p></div><div class="projects">{cards}</div></section></main>
 <footer class="shell footer"><span>Noah</span><span>Restaurant &amp; café websites</span></footer>"""
     (SITE / "index.html").write_text(page("Noah | Hospitality Website Portfolio", "studio", body, "Three working hospitality website demos by Noah."))
 

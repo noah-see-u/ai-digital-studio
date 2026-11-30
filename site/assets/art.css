@@ -312,3 +312,14 @@ body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
   border-radius: inherit;
   opacity: .52;
 }
+
+/* Keep longer menus easy to scan when all categories are selected. */
+.menu-heading .filters { gap: .45rem; }
+.menu-list li { min-width: 0; }
+.menu-list li h3 { text-wrap: pretty; }
+.cha .menu-list li { padding-inline: .25rem; }
+.sushi .menu-list li { border-top-color: #876d625e; }
+.coffee .menu-list li { background: #fff3e4; }
+@media (min-width: 761px) {
+  .menu-list { column-gap: clamp(1.2rem, 4vw, 3.8rem); }
+}

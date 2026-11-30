@@ -53,7 +53,8 @@ async function run() {
         await next.press("Enter");
         await waitFrame(24);
         assert.equal(await position.textContent(), "1 / 2");
-        assert.equal(await model.locator("[data-book-spread]:visible li").count(), 4);
+        assert.equal(await model.locator("[data-book-spread]:visible li").count(), 8);
+        assert.equal(await model.locator(".full-menu-link").getAttribute("href"), `${slug}/index.html#menu`);
         for (const price of await model.locator("[data-book-spread]:visible strong").allTextContents()) {
           assert.match(price, /^A\$\d+\.\d{2}$/);
         }
@@ -84,7 +85,7 @@ async function run() {
         await waitFrame(60);
         assert.equal(await position.textContent(), "2 / 2");
         assert(await next.isDisabled());
-        assert.equal(await model.locator("[data-book-spread]:visible li").count(), 2);
+        assert.equal(await model.locator("[data-book-spread]:visible li").count(), 4);
         await previous.press("Enter");
         await waitFrame(24);
         await previous.press("Space");
@@ -128,18 +129,18 @@ async function run() {
         }
         const filters = page.locator("[data-filter]");
         assert.equal(await filters.count(), 4);
-        assert.equal(await page.locator("[data-category]:visible").count(), 6);
+        assert.equal(await page.locator("[data-category]:visible").count(), 12);
         for (let i=0; i<3; i++) {
           const button = filters.locator(`xpath=self::button[@data-filter="${i}"]`);
           await button.click();
           assert.equal(await button.getAttribute("aria-pressed"), "true");
           assert.equal(await page.locator('[data-filter][aria-pressed="true"]').count(), 1);
-          assert.equal(await page.locator(`[data-category="${i}"]:visible`).count(), 2);
-          assert.equal(await page.locator("[data-category]:visible").count(), 2);
-          assert.match(await page.locator("[data-menu-status]").textContent(), /^2 /);
+          assert.equal(await page.locator(`[data-category="${i}"]:visible`).count(), 4);
+          assert.equal(await page.locator("[data-category]:visible").count(), 4);
+          assert.match(await page.locator("[data-menu-status]").textContent(), /^4 /);
         }
         await page.locator('[data-filter="all"]').click();
-        assert.equal(await page.locator("[data-category]:visible").count(), 6);
+        assert.equal(await page.locator("[data-category]:visible").count(), 12);
         if (slug === "cha") assert(await page.locator('[lang="zh-Hant"]').count() > 30);
 
         const requests = [];
@@ -176,7 +177,7 @@ async function run() {
     for (const slug of routes) {
       await offline.goto(new URL(`${slug}/index.html`, root).href);
       assert(await offline.locator("#navigation").isVisible());
-      assert.equal(await offline.locator("[data-category]:visible").count(), 6);
+      assert.equal(await offline.locator("[data-category]:visible").count(), 12);
       assert(await offline.locator('button[type="submit"]').isDisabled());
     }
     console.log("PASS: JavaScript-off menu, navigation and inactive enquiry controls");

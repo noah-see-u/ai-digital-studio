@@ -564,3 +564,65 @@
   border-block: 1px solid var(--menu-line);
 }
 .book-readable .menu-face li { padding-block: .7rem; }
+
+/* The booklet is the focal point. A compact control panel groups brand and page navigation. */
+.studio-stage .studio-intro { column-gap: clamp(1.5rem, 4vw, 4.5rem); }
+.stage-copy { align-self: start; padding-top: clamp(1rem, 4.5vw, 4.5rem); }
+.studio-intro .stage-copy h1 {
+  font-size: clamp(2.65rem, 5.65vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+  max-width: 12ch;
+}
+.menu-viewer {
+  padding: clamp(.55rem, 1.45vw, 1.1rem);
+  background: #15231bd6;
+  border: 1px solid #b1bca25c;
+  border-radius: .8rem;
+  box-shadow: 0 1.4rem 3rem #09110c65, inset 0 1px #e4d7a42b;
+}
+.menu-toolbar {
+  padding-bottom: .7rem;
+  border-bottom: 1px solid #b1bca244;
+}
+.menu-toolbar button { flex: 1 1 auto; }
+.menu-controls { padding-top: .55rem; }
+.book-surface { box-shadow: none; }
+.book-readable .book-spread { gap: .55rem; }
+.book-readable .book-spread:not(.closed) .menu-face { min-height: 0; }
+.book-readable .menu-face li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.book-readable .menu-face li strong { padding-left: .28rem; }
+.full-menu-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .5rem;
+  color: #f8e6b9;
+  font-weight: 700;
+}
+.book-readable:has(.closed:not([hidden])) .full-menu-link { display: none; }
+.work-heading {
+  display: flex;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 1.35rem;
+}
+.studio .work-heading .work-label { margin: 0; }
+.work-heading p { max-width: 24rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .stage-copy { padding-top: 0; }
+  .studio-intro .stage-copy h1 { max-width: none; font-size: clamp(2.45rem, 9vw, 4.2rem); }
+  .work-heading { display: grid; }
+}
+@media (max-width: 360px) {
+  .menu-toolbar button { font-size: .88rem; }
+  .book-readable .menu-face li { grid-template-columns: 1fr; }
+  .book-readable .menu-face li strong { padding-left: 0; }
+}
+.book-reader-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .7rem; margin-top: .7rem; }
+.book-reader-heading .book-print-label, .book-reader-heading .full-menu-link { margin: 0; }
+.book-readable:has(.closed:not([hidden])) .book-reader-heading { display: none; }

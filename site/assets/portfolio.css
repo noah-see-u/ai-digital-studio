@@ -439,16 +439,16 @@
 }
 .book-cover.menu-coffee .sample-brand + span { margin-top: .45rem; font-size: .76rem; }
 
-/* Jade Window uses a front-facing Blender sequence with readable HTML below. */
+/* Front-facing Blender renders with readable HTML below. */
 .studio-stage .studio-intro {
   grid-template-columns: minmax(0, .78fr) minmax(0, 1.32fr);
   gap: clamp(1rem, 3vw, 3rem);
   align-items: start;
 }
 .stage-copy { align-self: center; }
-.stage-art:has(.jade-model:not([hidden])) { padding: .4rem 0 0; cursor: default; touch-action: auto; }
-.jade-model { width: 100%; min-width: 0; }
-.jade-surface {
+.stage-art:has(.rendered-book:not([hidden])) { padding: .4rem 0 0; cursor: default; touch-action: auto; }
+.rendered-book { width: 100%; min-width: 0; }
+.book-surface {
   position: relative;
   width: 100%;
   aspect-ratio: 5 / 4;
@@ -460,46 +460,50 @@
   background: #263a2e;
   box-shadow: 0 1rem 1.9rem #0d161180;
 }
-.is-dragging .jade-surface { cursor: grabbing; }
-.jade-surface img, .jade-surface canvas {
+.is-dragging .book-surface { cursor: grabbing; }
+.book-surface img, .book-surface canvas {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   pointer-events: none;
 }
-.jade-surface canvas { position: absolute; inset: 0; }
-.jade-readable .closed { display: none; }
-.jade-readable .book-spread {
+.book-surface canvas { position: absolute; inset: 0; }
+.book-readable .closed { display: none; }
+.book-readable .book-spread {
   margin-top: .65rem;
   min-height: 0;
   filter: none;
   gap: .25rem;
 }
-.jade-readable .book-spread .menu-face {
+.book-readable .book-spread .menu-face {
   background: #fcf0d3;
   color: #143a2d;
   box-shadow: none;
 }
-.jade-readable .menu-face h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
-.jade-readable .menu-face li, .jade-readable .menu-face h3 + p { font-size: clamp(1.125rem, 1.7vw, 1.25rem); line-height: 1.45; }
-.jade-readable .menu-face li .zh { font-size: 1em; }
+.book-readable .menu-face h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.book-readable .menu-face li, .book-readable .menu-face h3 + p { font-size: clamp(1.125rem, 1.7vw, 1.25rem); line-height: 1.45; }
+.book-readable .menu-face li .zh { font-size: 1em; }
 .menu-toolbar button, .menu-controls button { font-size: 1rem; }
 @media (max-width: 760px) {
   .studio-stage .studio-intro { grid-template-columns: 1fr; }
 }
 @media (max-width: 500px) {
-  .jade-readable .book-spread { grid-template-columns: 1fr; }
+  .book-readable .book-spread { grid-template-columns: 1fr; }
 }
-.jade-print-label {
+.book-print-label {
   color: #f4ecd6;
   font-size: 1.05rem;
   font-weight: 700;
   margin-top: 1.05rem;
 }
-.jade-readable:has(.closed:not([hidden])) .jade-print-label { display: none; }
-.jade-print-label [lang] { margin-left: .45rem; }
-.jade-readable .book-spread:not(.closed) .menu-face:nth-child(n) {
+.book-readable:has(.closed:not([hidden])) .book-print-label { display: none; }
+.book-print-label [lang] { margin-left: .45rem; }
+.book-readable .book-spread:not(.closed) .menu-face:nth-child(n) {
   background: #fcf0d3;
   box-shadow: none;
 }
+.book-readable .book-spread:not(.closed) .menu-sushi:nth-child(n) { background: #f5eeea; color: #292635; }
+.book-readable .book-spread:not(.closed) .menu-coffee:nth-child(n) { background: #fff0da; color: #50261b; }
+.studio .project-menu { padding: 0; min-height: 0; overflow: hidden; }
+.studio .project-menu img { width: 100%; aspect-ratio: 1.54; object-fit: cover; object-position: 50% 56%; }

@@ -110,16 +110,16 @@ def studio():
         spreads = f'<div class="book-spread closed" data-book-spread>{front}</div>'
         for page_index in range(0, len(pages), 2):
             spreads += f'<div class="book-spread" data-book-spread hidden>{pages[page_index]}{pages[page_index + 1]}</div>'
-        if slug == "cha":
-            image = """<div class="jade-surface" data-jade-surface>
-              <img src="assets/jade-book/00.jpg" width="880" height="704" draggable="false" alt="Jade-green cloth menu with gold Chinese lettering and a layered paper edge">
-              <canvas width="880" height="704" hidden aria-hidden="true"></canvas>
-            </div>"""
-            panels += f'<div class="jade-model" data-menu-model="{slug}">{image}<div class="jade-readable"><p class="jade-print-label">Large-print menu <span lang="zh-Hant">大字餐牌</span></p>{spreads}</div></div>'
-        else:
-            panels += f'<div class="sample-object" data-menu-model="{slug}" hidden>{spreads}</div>'
+        asset = "jade" if slug == "cha" else slug
+        cover_description = f'{escape(d["name"])} menu book cover'
+        image = f"""<div class="book-surface" data-book-surface data-frame-folder="assets/{asset}-book">
+          <img src="assets/{asset}-book/00.jpg" width="880" height="704" draggable="false" alt="{cover_description}">
+          <canvas width="880" height="704" hidden aria-hidden="true"></canvas>
+        </div>"""
+        print_label = bilingual("Large-print menu", "大字餐牌" if slug == "cha" else "")
+        panels += f'<div class="rendered-book" data-menu-model="{slug}"{" hidden" if i else ""}>{image}<div class="book-readable"><p class="book-print-label">{print_label}</p>{spreads}</div></div>'
         options += f'<button type="button" data-menu-choice="{slug}" aria-pressed="{str(i == 0).lower()}">{escape(d["name"])}</button>'
-        cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true">{front}</div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
+        cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true"><img src="assets/{asset}-book/00.jpg" width="880" height="704" alt=""></div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
 <a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html" aria-current="page">Home</a><a class="studio-nav" href="#work">Selected work</a></div></header>
 <main id="main">

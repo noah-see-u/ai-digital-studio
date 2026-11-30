@@ -323,3 +323,25 @@ body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
 @media (min-width: 761px) {
   .menu-list { column-gap: clamp(1.2rem, 4vw, 3.8rem); }
 }
+
+/* Lift the venue pages while retaining their individual accents. */
+.sushi .hero {
+  color: #2b2933;
+  background: linear-gradient(130deg, #f9f6f1, #eae3e6);
+}
+.sushi .hero .eyebrow { color: #77483d; }
+.sushi .hero .lead { color: #4e4550; }
+.sushi .hero .action {
+  color: #fff9f3;
+  background: #514252;
+  border-color: #514252;
+}
+.sushi .hero .action:hover { background: #674e61; }
+.sushi .hero .action:focus-visible { outline-color: #302936; }
+.sushi .hero .restaurant-preview {
+  background-color: #ead9c6;
+  border-color: #b9a298;
+}
+.coffee .hero .restaurant-preview { background-color: #f3d9b3; }
+.sushi .hero .restaurant-preview figcaption { color: #4e3742; }
+.coffee .hero .restaurant-preview figcaption { color: #5d3928; }

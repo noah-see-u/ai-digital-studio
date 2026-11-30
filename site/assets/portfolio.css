@@ -626,3 +626,65 @@
 .book-reader-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .7rem; margin-top: .7rem; }
 .book-reader-heading .book-print-label, .book-reader-heading .full-menu-link { margin: 0; }
 .book-readable:has(.closed:not([hidden])) .book-reader-heading { display: none; }
+
+/* Daylight palette keeps the book as the deepest tone on the page. */
+body.studio { background: #fffdf7; }
+.studio .header {
+  color: #16382a;
+  background: #fffefa;
+  border-color: #dce4d8;
+}
+.studio-stage {
+  color: #183b2e;
+  background:
+    radial-gradient(ellipse at 83% 11%, #fff9ed 0%, transparent 55%),
+    radial-gradient(ellipse at 92% 86%, #d9e9d4 0%, transparent 54%),
+    linear-gradient(128deg, #f8f4e8, #eaf1e0);
+}
+.stage-copy .eyebrow { color: #345c45; }
+.stage-copy h1 em { color: #366345; }
+.studio-intro .stage-copy .lead { color: #3c5145; }
+.stage-link {
+  color: #fffdf4;
+  background: #24523a;
+  border-color: #24523a;
+  box-shadow: 0 5px 12px #4263442b;
+}
+.stage-link:hover { color: #fffdf4; background: #326447; border-color: #326447; }
+.stage-link:focus-visible { outline-color: #14382a; }
+.menu-viewer {
+  color: #233b30;
+  background: #fffef8;
+  border-color: #9eaf97;
+  box-shadow: 0 .9rem 2.5rem #49654b25, inset 0 1px #fff;
+}
+.menu-toolbar { border-color: #dbe3d7; }
+.menu-toolbar button, .menu-controls button {
+  color: #254934;
+  background: #f3f7ec;
+  border-color: #9caf99;
+}
+.menu-toolbar button[aria-pressed="true"] {
+  color: #fffdf4;
+  background: #2a5b40;
+  border-color: #2a5b40;
+}
+.menu-toolbar button:hover, .menu-controls button:hover { border-color: #2a5b40; }
+.menu-controls p { color: #42564a; }
+.book-print-label, .full-menu-link { color: #254934; }
+.stage-art { background: none; }
+.stage-art::before { content: none; }
+.book-surface { border-color: #a8b8a1; }
+.book-surface img, .book-surface canvas, .studio .project-menu img {
+  filter: brightness(1.05) saturate(1.04);
+}
+.studio .project {
+  color: #20382e;
+  background: #fffef9;
+  border: 1px solid #dce6d9;
+  box-shadow: 0 .6rem 1.25rem #19382b12;
+}
+.studio .project-copy { border-top: .24rem solid #477457; }
+.studio .project-sushi .project-copy { border-top-color: #635a72; }
+.studio .project-coffee .project-copy { border-top-color: #b27053; }
+.studio .project-copy .eyebrow { color: #405a4b; }

@@ -33,15 +33,6 @@ body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
 
 .studio .header { background: #f9f7f0; }
 .studio .nav-wrap { min-height: 4.3rem; }
-.studio-mark {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  background: var(--accent);
-  color: #f8f6ed;
-  margin-right: .25rem;
-}
 .studio-intro {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr);

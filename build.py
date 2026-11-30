@@ -47,7 +47,7 @@ def restaurant(slug, d):
     slots = "".join(f'<option value="{time}">{time}</option>' for time in times)
     body = f"""
 <a class="skip" href="#main">{t("Skip to content","跳至內容")}</a>
-<div class="demo-bar"><div class="shell"><a href="../index.html">AI Digital Studio</a><span>{t("Fictional restaurant demo","虛構餐廳示範")}</span></div></div>
+<div class="demo-bar"><div class="shell"><a href="../index.html">Noah</a><span>{t("Fictional restaurant demo","虛構餐廳示範")}</span></div></div>
 <header class="header"><div class="shell nav-wrap">
 <a class="brand" href="./index.html">{marks[slug]}<span class="wordmark-name">{name}</span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>{t("Explore","瀏覽")}</button>
@@ -101,7 +101,7 @@ def studio():
         options += f'<button type="button" data-menu-choice="{slug}" aria-pressed="{str(i == 0).lower()}">{escape(d["name"])}</button>'
         cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true">{front}</div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
-<a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html"><span class="studio-mark" aria-hidden="true">✳</span> AI Digital Studio</a><a class="studio-nav" href="#work">Selected work</a></div></header>
+<a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html">Noah</a><a class="studio-nav" href="#work">Selected work</a></div></header>
 <main id="main">
 <section class="studio-stage">
   <div class="shell studio-intro">
@@ -125,8 +125,8 @@ def studio():
   </div>
 </section>
 <section id="work" class="work shell"><h2 class="eyebrow work-label">Selected work</h2><div class="projects">{cards}</div></section></main>
-<footer class="shell footer"><span>AI Digital Studio</span><span>Phase 1 Portfolio</span></footer>"""
-    (SITE / "index.html").write_text(page("AI Digital Studio | Hospitality Website Portfolio", "studio", body, "Three working hospitality website demos by AI Digital Studio."))
+<footer class="shell footer"><span>Noah</span><span>Restaurant &amp; café websites</span></footer>"""
+    (SITE / "index.html").write_text(page("Noah | Hospitality Website Portfolio", "studio", body, "Three working hospitality website demos by Noah."))
 
 for slug, data in DATA.items():
     restaurant(slug, data)

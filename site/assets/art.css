@@ -1,0 +1,184 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("fonts/fraunces.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("fonts/fraunces-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("fonts/cormorant.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+body { font-family: "DM Sans", system-ui, sans-serif; }
+.studio, body.cha, body.coffee { --head: Fraunces, Georgia, "Songti TC", serif; }
+body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
+
+.studio .header { background: #f9f7f0; }
+.studio .nav-wrap { min-height: 4.3rem; }
+.studio-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  background: var(--accent);
+  color: #f8f6ed;
+  margin-right: .25rem;
+}
+.studio-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(16rem, 1fr);
+  align-items: end;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 6.2vw, 6rem) clamp(2.4rem, 5vw, 4.25rem);
+}
+.studio-intro h1 {
+  font-size: clamp(3.1rem, 7.4vw, 7.35rem);
+  line-height: .94;
+  letter-spacing: -.072em;
+  margin: .6rem 0 0;
+}
+.studio-intro h1 em { letter-spacing: -.065em; }
+.studio-intro .lead {
+  border-left: 1px solid var(--line);
+  padding-left: 1.2rem;
+  margin-bottom: .25rem;
+}
+.work-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-family: inherit;
+}
+.work-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.project { border: 1px solid var(--card); }
+.project a { overflow: hidden; }
+.project img { aspect-ratio: 1.67; transition: filter .2s ease; }
+.project a:hover img { filter: brightness(1.09); }
+.project-copy { padding: clamp(.9rem, 2vw, 1.6rem); }
+.project h3 { font-family: var(--head); letter-spacing: -.045em; }
+.project-copy .eyebrow { letter-spacing: .1em; }
+.project h3 .zh { display: block; margin-top: .28rem; }
+.project-link { font-size: .95rem; font-weight: 700; }
+.project-sushi h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.85rem, 3vw, 2.65rem); }
+
+.wordmark-symbol {
+  display: grid;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-right: .25rem;
+}
+.wordmark-name { display: inline-block; }
+.hero figure { background: transparent; }
+.hero-photo { overflow: hidden; }
+.hero figcaption { padding-top: .55rem; font-size: .88rem; color: var(--muted); }
+.hero h1 { text-wrap: balance; }
+.menu-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+.menu-heading .filters { margin: 0; justify-content: flex-end; }
+.menu-list { margin-top: 1.75rem; }
+.menu-list h3 { font-size: clamp(1.1rem, 1.65vw, 1.32rem); }
+.menu-list strong { align-self: start; }
+.booking form { padding: clamp(1rem, 2.2vw, 1.8rem); border: 1px solid var(--line); background: var(--bg); }
+.visit h3 { line-height: 1.25; }
+.visit dl { margin-top: .7rem; }
+.visit dl div { border-top: 1px solid var(--line); padding-top: .35rem; }
+
+.cha { --head: Fraunces, Georgia, "Songti TC", serif; }
+.cha .wordmark-symbol { background: var(--accent); color: var(--button); border: 3px double var(--button); }
+.cha .wordmark-name .zh { margin-left: .25rem; }
+.cha .hero { grid-template-columns: .92fr 1.08fr; }
+.cha h1 { line-height: .95; font-weight: 700; letter-spacing: -.072em; }
+.cha h1 .zh { margin-top: .48em; color: var(--accent); }
+.cha .hero figure { padding: .58rem; background: #f5e9cb; }
+.cha .hero img { aspect-ratio: 1.32; }
+.cha .hero figcaption { border-top: 1px solid var(--line); margin-top: .55rem; }
+.cha .menu-section {
+  background-color: var(--wash);
+  background-image: repeating-linear-gradient(90deg, #74685016 0 1px, transparent 1px 2.25rem),
+                    repeating-linear-gradient(0deg, #74685016 0 1px, transparent 1px 2.25rem);
+}
+.cha .menu-frame {
+  background: var(--bg);
+  width: min(100% - 3.5rem, 76rem);
+  margin-block: clamp(1.25rem, 3vw, 2.65rem);
+  padding: clamp(1.1rem, 3.8vw, 3rem);
+  border: 4px double var(--accent);
+}
+.cha .menu-heading h2 { flex-shrink: 0; }
+.cha .menu-list h3 .zh { display: block; margin-top: .2rem; }
+.cha .menu-list p .zh { margin-top: .15rem; }
+
+.sushi .wordmark-symbol { color: var(--accent); border: 1px solid var(--accent); }
+.sushi .hero {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  grid-template-columns: .9fr 1.35fr;
+  background: #211f1d;
+  color: #faf1e5;
+  padding-inline: max(1.75rem, calc((100% - 76rem) / 2));
+}
+.sushi .hero .eyebrow { color: #edb7a8; }
+.sushi .hero .lead, .sushi .hero figcaption { color: #dfd2c6; }
+.sushi .hero h1 { line-height: .87; font-weight: 600; letter-spacing: -.06em; }
+.sushi .hero .action { color: #fff7ef; background: transparent; border-color: #ccaa9f; }
+.sushi .hero .action:hover { background: #46312b; }
+.sushi .hero .action:focus-visible { outline-color: #fff7ef; }
+.sushi .hero figure { border-color: #b37363; padding-left: .65rem; }
+.sushi .menu-section { background: var(--bg); border-top: 0; }
+.sushi .menu-list h3 { font-family: var(--head); font-weight: 700; font-size: 1.68rem; }
+.sushi .menu-list h3 .zh { font: 600 .83rem/1.3 "DM Sans", system-ui, sans-serif; margin-left: .25rem; color: var(--muted); }
+.sushi .visit { border-top: 0; }
+
+.coffee .wordmark-symbol { border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); }
+.coffee .hero { grid-template-columns: 1.02fr 1fr; }
+.coffee .hero h1 { font-size: clamp(3.1rem, 6vw, 6.25rem); line-height: .97; font-weight: 500; color: #562d21; }
+.coffee .hero figure { border-radius: 0; }
+.coffee .hero-photo { border-radius: 52% 52% .75rem .75rem / 27% 27% .75rem .75rem; }
+.coffee .hero figcaption { text-align: center; }
+.coffee .menu-list li { border: 1px solid var(--line); border-radius: .85rem; padding: 1rem; background: #ffefdb; }
+.coffee .menu-list { gap: .65rem; }
+.coffee .booking form { border-radius: 1rem; }
+
+@media (max-width: 1050px) {
+  .cha .menu-heading { align-items: start; flex-direction: column; }
+  .cha .menu-heading .filters { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .studio-intro { grid-template-columns: 1fr; gap: 1.25rem; }
+  .studio-intro .lead { padding-left: .8rem; }
+  .project-copy { padding: 1.1rem; }
+  .hero, .cha .hero, .sushi .hero, .coffee .hero { grid-template-columns: 1fr; }
+  .sushi .hero { padding-inline: 1rem; }
+  .menu-heading { align-items: start; flex-direction: column; }
+  .menu-heading .filters { justify-content: flex-start; }
+  .cha .menu-frame { width: calc(100% - 2rem); }
+  .cha .wordmark-name .zh { margin-left: 0; }
+  .cha .brand { flex: 1; flex-wrap: nowrap; }
+  .cha .wordmark-symbol { flex: 0 0 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project img { transition: none; }
+}

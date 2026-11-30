@@ -12,7 +12,7 @@ All brands, menus, hours and enquiries are fictional. Locations refer to real ne
 
 ## Open locally
 
-Open [site/index.html](site/index.html) in your browser. The ready-to-run site uses relative links and local assets. It has no runtime dependencies, accounts, tracking, remote fonts or API calls.
+Open [site/index.html](site/index.html) in your browser. The ready-to-run site uses relative links and local assets. It has no runtime dependencies, accounts, tracking or API calls. Fonts are served alongside the site.
 
 To preview it over HTTP, run this from the project folder and open [localhost:8765](http://127.0.0.1:8765/).
 
@@ -32,13 +32,15 @@ Later pushes to `main` rebuild all four pages and run the desktop and mobile Chr
 
 ## Visual provenance
 
-The three photographs were generated specifically for this portfolio on 1 December 2026 using OpenAI image generation and exported as 1350 × 900 JPEGs. They represent fictional food scenes. No third-party stock photography, logos or fonts were imported.
+The three photographs were generated specifically for this portfolio on 1 December 2026 using OpenAI image generation and exported as 1350 × 900 JPEGs. They represent fictional food scenes. No third-party stock photography or logos were imported.
 
 | Asset | Original visual brief |
 | --- | --- |
 | `site/assets/cha.jpg` | Buttered pineapple bun and Hong Kong milk tea on dark jade tiles in nostalgic tungsten light |
 | `site/assets/sushi.jpg` | Tuna, salmon and scallop nigiri on charcoal ceramics with directional light |
 | `site/assets/coffee.jpg` | Flat white and banana bread on honey-toned oak in window light |
+
+DM Sans, Fraunces and Cormorant Garamond are bundled as Latin WOFF2 files under the SIL Open Font License 1.1. The site uses system fallbacks for Chinese and Japanese. The original license notices are in `site/assets/fonts/`. [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) · [Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) · [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond)
 
 ## Verification
 

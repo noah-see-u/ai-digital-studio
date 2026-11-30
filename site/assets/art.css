@@ -222,3 +222,8 @@ body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
   border: 0;
   color: #fff4df;
 }
+.cha .hero .restaurant-preview {
+  padding: clamp(1.15rem, 3.5vw, 2.5rem);
+  border: 4px double var(--accent);
+}
+.cha .hero .restaurant-preview figcaption { color: var(--ink); }

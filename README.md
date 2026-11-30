@@ -32,7 +32,7 @@ Later pushes to `main` rebuild all four pages and run the desktop and mobile Chr
 
 ## Visual provenance
 
-The menu visuals are rendered directly from the fictional menus in `content.json`. The current website and download packages use menu previews throughout. Each homepage book uses a 61-frame Blender render sequence with a near-frontal camera. The selected book follows pointer movement, and its open spread is repeated as selectable large-print HTML. The Kinu cover uses indigo cloth, silver rules and a vermilion seal. Wattle & Steam uses terracotta cloth and brass wattle blooms. The editable Blender scenes are kept separately.
+The menu visuals are rendered directly from the fictional menus in `content.json`. The current website and download packages use menu previews throughout. Each homepage book uses a 61-frame Blender render sequence with a near-frontal camera. The selected book follows pointer movement, and its open spread is repeated as selectable large-print HTML. The Jade Window cover has window-grille corner tooling. The Kinu cover uses indigo cloth, silver rules, a vermilion seal and a band of seigaiha waves. Wattle & Steam uses terracotta cloth and brass wattle sprigs. The large-print inserts echo their cover motifs in the margins. The editable Blender scenes are kept separately.
 
 DM Sans, Fraunces and Cormorant Garamond are bundled as Latin WOFF2 files under the SIL Open Font License 1.1. The site uses system fallbacks for Chinese and Japanese. The original license notices are in `site/assets/fonts/`. [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) · [Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) · [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond)
 

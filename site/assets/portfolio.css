@@ -507,3 +507,60 @@
 .book-readable .book-spread:not(.closed) .menu-coffee:nth-child(n) { background: #fff0da; color: #50261b; }
 .studio .project-menu { padding: 0; min-height: 0; overflow: hidden; }
 .studio .project-menu img { width: 100%; aspect-ratio: 1.54; object-fit: cover; object-position: 50% 56%; }
+
+/* Each large-print insert echoes the binding without putting texture behind prices. */
+.book-readable .book-spread:not(.closed) .menu-face {
+  isolation: isolate;
+  min-height: 15rem;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+}
+.book-readable .book-spread:not(.closed) .menu-face::before {
+  content: "";
+  position: absolute;
+  inset: .35rem;
+  z-index: -1;
+  pointer-events: none;
+}
+.book-readable .book-spread:not(.closed) .menu-cha {
+  border-color: #385c49;
+  border-radius: .12rem;
+}
+.book-readable .book-spread:not(.closed) .menu-cha::before {
+  border: 3px double #78927b;
+  background:
+    linear-gradient(90deg, #52745c55 0 1px, transparent 1px 5px, #52745c55 5px 6px, transparent 6px) top left / 13px 13px no-repeat,
+    linear-gradient(0deg, #52745c55 0 1px, transparent 1px 5px, #52745c55 5px 6px, transparent 6px) bottom right / 13px 13px no-repeat;
+}
+.book-readable .book-spread:not(.closed) .menu-sushi {
+  border-color: #7b6570;
+  border-top: .3rem solid #8a4238;
+}
+.book-readable .book-spread:not(.closed) .menu-sushi::before {
+  inset: auto .35rem .35rem auto;
+  width: 3.2rem;
+  height: 1.4rem;
+  background-image: radial-gradient(circle at 50% 100%, transparent 0 5px, #8d51492b 5.5px 6px, transparent 6.5px 9px, #8d51492b 9.5px 10px, transparent 10.5px);
+  background-size: 20px 11px;
+  mask-image: linear-gradient(145deg, transparent 15%, #000 78%);
+}
+.book-readable .book-spread:not(.closed) .menu-coffee {
+  border-color: #a9654d;
+  border-radius: 1.2rem 1.2rem .45rem .45rem;
+}
+.book-readable .book-spread:not(.closed) .menu-coffee::before {
+  border: 1px solid #ac734e77;
+  border-radius: .88rem .88rem .3rem .3rem;
+  background: radial-gradient(circle at 20% 43%, #a76237a3 0 1.5px, transparent 2px),
+              radial-gradient(circle at 50% 24%, #a76237a3 0 1.5px, transparent 2px),
+              radial-gradient(circle at 79% 49%, #a76237a3 0 1.5px, transparent 2px);
+  background-size: 1.4rem .85rem;
+  background-repeat: no-repeat;
+  background-position: right .38rem bottom .32rem;
+}
+.book-readable .book-spread:not(.closed) .menu-face h3::after {
+  width: 2.2rem;
+  height: 4px;
+  background: none;
+  border-block: 1px solid var(--menu-line);
+}
+.book-readable .menu-face li { padding-block: .7rem; }

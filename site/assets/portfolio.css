@@ -232,3 +232,76 @@
   .turn-sheet { display: none; }
   .studio .project:hover { transform: none; }
 }
+
+/* Printed bindings, blind embossing and paper grain for the three covers. */
+.book-cover {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid currentColor;
+  border-radius: .18rem .38rem .38rem .18rem;
+  box-shadow: inset .75rem 0 #1113, inset .87rem 0 #f8e2b030,
+              .24rem .2rem 0 #d3c7ae, .42rem .34rem 0 #86775f;
+  background-image:
+    repeating-linear-gradient(115deg, #fff0 0 2px, #fff1 2px 3px, #fff0 3px 5px),
+    radial-gradient(ellipse at 45% 40%, #fff2, transparent 66%);
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .6rem .42rem .55rem .85rem;
+  border: 3px double currentColor;
+  opacity: .68;
+  pointer-events: none;
+}
+.book-cover .sample-brand { text-wrap: balance; }
+.cover-place {
+  position: absolute;
+  inset: auto .8rem 1rem;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.book-cover.menu-cha .sample-mark {
+  border: 3px double currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.book-cover.menu-sushi::before {
+  inset: 13% 14% 12%;
+  border-width: 1px 0;
+  opacity: .45;
+}
+.book-cover.menu-sushi .sample-mark {
+  color: #fff0d5;
+  background: #8a4238;
+  border: 0;
+  transform: rotate(-5deg);
+}
+.book-cover.menu-coffee::before {
+  inset: .75rem .65rem .65rem .95rem;
+  border: 1px solid currentColor;
+  border-radius: 46% 46% 5% 5% / 21% 21% 5% 5%;
+}
+.book-cover.menu-coffee .sample-mark {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.book-spread:not(.closed) .menu-face,
+.turn-sheet .menu-face:not(.book-cover) {
+  background-image: repeating-linear-gradient(0deg, #533b2108 0 1px, transparent 1px 4px);
+}
+.book-spread:not(.closed) .menu-face h3::after {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 3px;
+  margin-top: .65rem;
+  background: var(--menu-line);
+}
+.project-menu {
+  background-image: radial-gradient(ellipse at 53% 28%, #fff3, transparent 63%),
+                    repeating-linear-gradient(125deg, #20130e0b 0 1px, transparent 1px 5px);
+}
+.project-menu .book-cover { min-height: 13.75rem; }

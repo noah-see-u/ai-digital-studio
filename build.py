@@ -44,17 +44,17 @@ def restaurant(slug, d):
     slots = "".join(f'<option value="{time}">{time}</option>' for time in times)
     body = f"""
 <a class="skip" href="#main">{t("Skip to content","跳至內容")}</a>
-<div class="demo-bar"><div class="shell"><a href="../index.html">Noah</a><span>{t("Fictional restaurant demo","虛構餐廳示範")}</span></div></div>
+<div class="demo-bar"><div class="shell"><a href="../index.html">{t("Home","首頁")}</a><span>{t("Fictional restaurant demo","虛構餐廳示範")}</span></div></div>
 <header class="header"><div class="shell nav-wrap">
 <a class="brand" href="./index.html">{marks[slug]}<span class="wordmark-name">{name}</span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>{t("Explore","瀏覽")}</button>
 <nav id="navigation" aria-label="Main navigation"><a href="#menu">{t("Menu","餐牌")}</a><a href="#visit">{t("Visit","到訪")}</a><a class="nav-cta" href="#reservation">{t("Table enquiry","訂枱查詢")}</a></nav></div></header>
 <main id="main">
 <section class="hero shell"><div class="hero-copy"><p class="eyebrow">{t(d["place"], value=d.get("placeZh"))}</p><h1>{t(d["tag"], value=d.get("tagZh"))}</h1><p class="lead">{t(d["intro"], value=d.get("introZh"))}</p><a class="action" href="#menu">{t("Explore the menu","睇餐牌")}</a></div><figure class="restaurant-preview">{preview}<figcaption>{preview_caption}</figcaption></figure></section>
-<section id="menu" class="menu-section"><div class="shell section-inner menu-frame"><div class="menu-heading"><h2>{t("On the menu","餐牌")}</h2><div class="filters" role="group" aria-label="{t('Menu categories')}" hidden>{buttons}</div></div><p class="sr-only" role="status" data-menu-status></p><ul class="menu-list">{items}</ul></div></section>
+<section id="menu" class="menu-section"><div class="shell section-inner menu-frame"><div class="menu-heading"><div><h2>{t("On the menu","餐牌")}</h2><p class="menu-currency">{t("Sample prices in AUD","示範價格以澳元計")}</p></div><div class="filters" role="group" aria-label="{t('Menu categories')}" hidden>{buttons}</div></div><p class="sr-only" role="status" data-menu-status></p><ul class="menu-list">{items}</ul></div></section>
 <section id="visit" class="visit shell section-inner"><div><h2>{t("Plan a visit","到訪資料")}</h2><p>{t("Sample information for this fictional venue.","以下為虛構餐廳的示範資料。")}</p></div><div><h3>{t("Sample hours","示範營業時間")}</h3><dl>{hours}</dl></div><div><h3>{t("Area & contact","地區及聯絡")}</h3><p>{t(d["area"], value=d.get("areaZh"))}<br>{t("Illustrative neighbourhood only","僅作地區示例")}</p><span class="sample-email">hello@{slug}.example</span></div></section>
 <section id="reservation" class="booking"><div class="shell section-inner booking-grid"><div><h2>{t("Table enquiry","訂枱查詢")}</h2><p id="demo-note">{t("Demo only. Try a sample date, time and party size. Nothing is sent or saved.","只供示範。可選擇日期、時間及人數，資料不會傳送或儲存。")}</p></div><form aria-describedby="demo-note"><div class="form-fields"><label>{t("Date","日期")}<input type="date" id="date" required></label><label>{t("Time","時間")}<select id="time" required><option value="">{choose}</option>{slots}</select></label><label>{t("Guests","人數")}<select id="guests" required>{guests}</select></label></div><button class="action" type="submit" disabled>{t("Preview demo enquiry","預覽示範查詢")}</button><noscript><p>{t("Enable JavaScript to preview an enquiry.","請啟用 JavaScript 以預覽查詢。")}</p></noscript><p class="form-result" role="status" hidden></p></form></div></section>
-</main><footer class="shell footer"><span>{name}</span><a href="../index.html">{t("Studio portfolio","返回作品集")}</a></footer>
+</main><footer class="shell footer"><span>{name}</span><a href="../index.html">{t("Home","首頁")}</a></footer>
 """
     folder = SITE / slug
     folder.mkdir(exist_ok=True)
@@ -70,6 +70,7 @@ def menu_page(slug, data, category):
           <div class="sample-mark" aria-hidden="true">{mark}</div>
           <div class="sample-brand">{escape(data["name"])}</div>{name}
           <div class="sample-label">{subtitle}</div>
+          <div class="cover-place">{escape(data["place"].split(",")[0])}</div>
         </div>"""
     if category == len(data["categories"]):
         area = bilingual(data["area"], data.get("areaZh", ""))
@@ -98,7 +99,7 @@ def studio():
         options += f'<button type="button" data-menu-choice="{slug}" aria-pressed="{str(i == 0).lower()}">{escape(d["name"])}</button>'
         cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true">{front}</div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
-<a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html">Noah</a><a class="studio-nav" href="#work">Selected work</a></div></header>
+<a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html" aria-current="page">Home</a><a class="studio-nav" href="#work">Selected work</a></div></header>
 <main id="main">
 <section class="studio-stage">
   <div class="shell studio-intro">
@@ -115,7 +116,7 @@ def studio():
         <button type="button" data-menu-prev aria-label="Previous page" disabled>Previous</button>
         <button type="button" data-menu-next aria-label="Open menu">Open menu</button>
         <span class="book-position" data-menu-position>Cover</span>
-        <p>Swipe or drag to turn pages</p>
+        <p>Swipe or drag to turn pages · Prices in AUD</p>
       </div>
       <p class="sr-only" role="status" data-menu-view-status></p>
     </div>

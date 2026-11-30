@@ -32,6 +32,8 @@ async function run() {
 
       await page.goto(root);
       await checkLayout("portfolio");
+      assert.equal(await page.locator(".header .brand").textContent(), "Home");
+      assert.equal(await page.locator(".header .brand").getAttribute("aria-current"), "page");
       assert.equal(await page.locator(".project a").count(), 3);
       const model = page.locator('[data-menu-model]:visible');
       const next = page.locator('[data-menu-next]');
@@ -46,6 +48,9 @@ async function run() {
         await next.press("Enter");
         assert.equal(await position.textContent(), "1 / 2");
         assert.equal(await model.locator("[data-book-spread]:visible li").count(), 4);
+        for (const price of await model.locator("[data-book-spread]:visible strong").allTextContents()) {
+          assert.match(price, /^A\$\d+\.\d{2}$/);
+        }
         await next.press("Space");
         assert.equal(await position.textContent(), "2 / 2");
         assert(await next.isDisabled());
@@ -77,6 +82,10 @@ async function run() {
         await page.locator(`.project-${slug} a`).click();
         assert(page.url().endsWith(`/${slug}/index.html`));
         await checkLayout(slug);
+        assert.match(await page.locator(".demo-bar a").textContent(), /^Home/);
+        for (const price of await page.locator("[data-category] strong, .restaurant-preview strong").allTextContents()) {
+          assert.match(price, /^A\$\d+\.\d{2}$/);
+        }
         assert(await page.locator("#visit dl").isVisible());
         assert.match(await page.locator(".sample-email").textContent(), /\.example$/);
         const nav = page.locator("#navigation");

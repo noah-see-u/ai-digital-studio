@@ -33,6 +33,44 @@ async function run() {
       await page.goto(root);
       await checkLayout("portfolio");
       assert.equal(await page.locator(".project a").count(), 3);
+      const model = page.locator('[data-menu-model]:visible');
+      const flip = page.locator('[data-menu-flip]');
+      const status = page.locator('[data-menu-view-status]');
+      const stage = page.locator('[data-menu-stage]');
+      const yaw = () => model.evaluate(el => el.style.getPropertyValue("--yaw"));
+      for (const slug of routes) {
+        const option = page.locator(`[data-menu-choice="${slug}"]`);
+        await option.click();
+        assert.equal(await option.getAttribute("aria-pressed"), "true");
+        assert.equal(await model.count(), 1);
+        assert.equal(await model.getAttribute("data-menu-model"), slug);
+        await flip.press("Enter");
+        assert.match(await status.textContent(), /back view/);
+        assert.equal(await yaw(), "164deg");
+        await page.locator("[data-menu-reset]").press("Space");
+        assert.match(await status.textContent(), /front view/);
+        assert.equal(await yaw(), "-16deg");
+      }
+      await stage.scrollIntoViewIfNeeded();
+      const box = await stage.boundingBox();
+      const x = Math.round(box.x + box.width * .27);
+      const y = Math.round(box.y + box.height * .48);
+      if (mobile) {
+        const client = await page.context().newCDPSession(page);
+        await client.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [{x, y}]});
+        await client.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: [{x: x + 130, y}]});
+        await client.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
+        await client.detach();
+      } else {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + 130, y, {steps: 5});
+        await page.mouse.up();
+      }
+      assert.notEqual(await yaw(), "-16deg");
+      assert.match(await status.textContent(), /back view/);
+      assert.equal(await page.locator(".studio img").count(), 0);
+
       for (const slug of routes) {
         await page.locator(`.project-${slug} a`).click();
         assert(page.url().endsWith(`/${slug}/index.html`));
@@ -106,6 +144,9 @@ async function run() {
       await page.close();
     }
     const offline = await browser.newPage({javaScriptEnabled: false, viewport: {width: 390, height: 844}});
+    await offline.goto(root);
+    assert(await offline.locator('[data-menu-model="cha"]').isVisible());
+    assert(await offline.locator('[data-menu-toolbar]').isHidden());
     for (const slug of routes) {
       await offline.goto(new URL(`${slug}/index.html`, root).href);
       assert(await offline.locator("#navigation").isVisible());

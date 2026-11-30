@@ -12,7 +12,7 @@ def bilingual(en, zh=""):
 
 def page(title, theme, body, description):
     prefix = "" if theme == "studio" else "../"
-    portfolio_css = '<link rel="stylesheet" href="assets/portfolio.css">' if theme == "studio" else ""
+    portfolio_css = '<link rel="stylesheet" href="assets/portfolio.css"><script src="assets/menu-viewer.js" defer></script>' if theme == "studio" else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/art.css">{portfolio_css}<script src="{prefix}assets/site.js" defer></script></head>
 <body class="{theme}">{body}</body></html>
@@ -63,13 +63,36 @@ def restaurant(slug, d):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(page(f'{d["name"]} | Restaurant website demo', slug, body, d["intro"]))
 
+def menu_face(slug, data, reverse=False):
+    marks = {"cha": "翠", "sushi": "絹", "coffee": "W"}
+    face = "back" if reverse else "front"
+    items = data["items"][3:] if reverse else data["items"][:3]
+    rows = "".join(
+        f'<li><span>{bilingual(name, local) if slug == "cha" else escape(name)}</span>'
+        f'<strong>{data["currency"]}{price}</strong></li>'
+        for _, name, local, _, _, price in items
+    )
+    label = bilingual("Sample menu", "餐牌樣本" if slug == "cha" else "")
+    side = bilingual("Back" if reverse else "Front", ("背面" if reverse else "正面") if slug == "cha" else "")
+    return f"""<div class="menu-face menu-{slug} face-{face}">
+      <div class="sample-mark">{marks[slug]}</div>
+      <div class="sample-brand">{escape(data["name"])}</div>
+      <div class="sample-label">{label}</div>
+      <ul>{rows}</ul>
+      <div class="sample-side">{side}</div>
+    </div>"""
+
 def studio():
     cards = ""
-    layers = ""
-    for slug, d in DATA.items():
-        layers += f'<img class="stage-photo stage-{slug}" src="assets/{slug}.jpg" alt="" width="1350" height="900">'
+    panels = ""
+    options = ""
+    for i, (slug, d) in enumerate(DATA.items()):
         title = bilingual(d["name"], d["local"]) if slug == "cha" else escape(d["name"])
-        cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-photo"><img src="assets/{slug}.jpg" alt="" width="1350" height="900" loading="lazy"></div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
+        front = menu_face(slug, d)
+        back = menu_face(slug, d, reverse=True)
+        panels += f'<div class="sample-object" data-menu-model="{slug}"{" hidden" if i else ""}>{front}{back}</div>'
+        options += f'<button type="button" data-menu-choice="{slug}" aria-pressed="{str(i == 0).lower()}">{escape(d["name"])}</button>'
+        cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true">{front}</div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
 <a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html"><span class="studio-mark" aria-hidden="true">✳</span> AI Digital Studio</a><a class="studio-nav" href="#work">Selected work</a></div></header>
 <main id="main">
@@ -78,10 +101,19 @@ def studio():
     <div class="stage-copy">
       <p class="eyebrow">Hospitality web design</p>
       <h1>Three places.<br><em>Three ways<br>to welcome.</em></h1>
-      <p class="lead">Explore the menus and table enquiry demos for three restaurant concepts from Kowloon, Tokyo and Melbourne.</p>
+      <p class="lead">Turn over three sample menus, then explore the full restaurant website demos.</p>
       <a class="stage-link" href="#work">Explore the demos</a>
     </div>
-    <div class="stage-art" aria-hidden="true">{layers}</div>
+    <div class="menu-viewer">
+      <div class="menu-toolbar" role="group" aria-label="Choose a sample menu" data-menu-toolbar hidden>{options}</div>
+      <div class="stage-art" data-menu-stage aria-hidden="true">{panels}</div>
+      <div class="menu-controls" data-menu-controls hidden>
+        <p>Drag to rotate</p>
+        <button type="button" data-menu-flip>Flip menu</button>
+        <button type="button" data-menu-reset>Reset view</button>
+      </div>
+      <p class="sr-only" role="status" data-menu-view-status></p>
+    </div>
   </div>
 </section>
 <section id="work" class="work shell"><h2 class="eyebrow work-label">Selected work</h2><div class="projects">{cards}</div></section></main>

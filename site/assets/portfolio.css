@@ -1,4 +1,4 @@
-/* The homepage layers the same three photographs used by the case studies. */
+/* The homepage presents the sample menus as rotatable printed cards. */
 .studio .header {
   background: #18231e;
   color: #faf2df;
@@ -45,52 +45,147 @@
 }
 .stage-link:hover { background: #edc396; border-color: #edc396; }
 .stage-link:focus-visible { outline-color: #fff4de; }
-.stage-art {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  aspect-ratio: 1.16;
-  perspective: 900px;
+.menu-viewer { min-width: 0; }
+.menu-toolbar, .menu-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem;
 }
-.stage-art::before {
+.menu-toolbar button, .menu-controls button {
+  min-height: 44px;
+  color: #fff4de;
+  background: #18231e;
+  border: 1px solid #89957c;
+  border-radius: .3rem;
+  padding: .4rem .72rem;
+  font-size: .875rem;
+}
+.menu-toolbar button[aria-pressed="true"] {
+  color: #17221d;
+  background: #e5deb9;
+  border-color: #e5deb9;
+  font-weight: 700;
+}
+.menu-controls p { color: #e6e5d6; font-size: .875rem; margin-right: .3rem; }
+.menu-toolbar button:hover, .menu-controls button:hover { border-color: #fff4de; }
+.stage-art {
+  display: grid;
+  place-items: center;
+  min-height: clamp(23rem, 36vw, 32rem);
+  padding-block: 1.25rem;
+  perspective: 830px;
+  background: radial-gradient(ellipse at center, #b5af762b 0%, transparent 66%);
+}
+.stage-art.can-rotate { cursor: grab; touch-action: pan-y; user-select: none; }
+.stage-art.is-dragging { cursor: grabbing; }
+.sample-object {
+  --pitch: -9deg;
+  --yaw: -16deg;
+  position: relative;
+  width: min(77%, 23rem);
+  aspect-ratio: 1 / 1.17;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--pitch)) rotateY(var(--yaw));
+  transition: transform .36s ease-out;
+}
+.is-dragging .sample-object { transition: none; }
+.menu-face {
+  --menu-bg: #f5e9cb;
+  --menu-text: #153b2e;
+  --menu-line: #658471;
+  box-sizing: border-box;
+  padding: clamp(.8rem, 2.25vw, 1.65rem);
+  color: var(--menu-text);
+  background: var(--menu-bg);
+  border: 5px double var(--menu-line);
+  border-radius: .26rem;
+}
+.sample-object .menu-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 1.1rem 2.1rem #0b100c70;
+}
+.sample-object::before,
+.sample-object::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 14% 8% 12% 13%;
-  background: radial-gradient(ellipse, #c6b47c3b 0%, transparent 68%);
-  transform: rotate(-12deg) scale(1.25);
+  inset-block: .22rem;
+  width: 4px;
+  background: #b7a581;
+  transform: rotateY(90deg);
 }
-.stage-photo {
+.sample-object::before { left: -2px; }
+.sample-object::after { right: -2px; }
+.sample-object .face-front { transform: translateZ(2px); }
+.sample-object .face-back { transform: rotateY(180deg) translateZ(2px); }
+.menu-sushi { --menu-bg: #22201e; --menu-text: #fff4df; --menu-line: #ad8171; }
+.menu-coffee { --menu-bg: #f3d8ba; --menu-text: #532a20; --menu-line: #ad6955; }
+.sample-mark {
+  width: 2.05rem;
+  height: 2.05rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--menu-line);
+  margin-bottom: .5rem;
+  font: 700 1.12rem/1 Georgia, serif;
+}
+.menu-coffee .sample-mark { border-radius: 50%; }
+.sample-brand { font: 600 clamp(1.25rem, 2.9vw, 2.45rem)/1.05 Fraunces, Georgia, serif; letter-spacing: -.055em; }
+.menu-sushi .sample-brand { font-family: "Cormorant Garamond", Georgia, serif; }
+.sample-label {
+  font-size: .72rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .1em;
+  margin: .55rem 0 .75rem;
+}
+.menu-face ul { list-style: none; padding: 0; }
+.menu-face li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .28rem;
+  border-top: 1px solid var(--menu-line);
+  padding-block: .43rem;
+  font-size: clamp(.77rem, 1.15vw, .95rem);
+  line-height: 1.26;
+}
+.menu-face .zh { font-size: .85em; }
+.menu-face strong { flex-shrink: 0; }
+.project-menu {
+  display: grid;
+  place-items: center;
+  min-height: 15.8rem;
+  padding: 1rem .7rem;
+  background: #658070;
+  border-bottom: 1px solid #fff5dd35;
+}
+.project-sushi .project-menu { background: #776761; }
+.project-coffee .project-menu { background: #b87b60; }
+.project-menu .menu-face {
+  width: min(89%, 15rem);
+  padding: .65rem .78rem;
+  box-shadow: 0 .45rem .8rem #1b130d5c;
+  transform: rotate(-5deg);
+}
+.project-sushi .menu-face { transform: rotate(4deg); }
+.project-coffee .menu-face { transform: rotate(-3deg); }
+.project-menu .sample-brand { font-size: 1.34rem; }
+.sample-side {
   position: absolute;
-  display: block;
-  height: auto;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-  border: 1px solid #fcddab77;
-  border-radius: .45rem;
-  box-shadow: 0 2px 4px #080d0b45, 0 18px 34px #080d0b8c, 0 38px 70px #080d0b80;
+  inset: auto 1rem .75rem;
+  border-top: 1px solid var(--menu-line);
+  padding-top: .3rem;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
 }
-.stage-sushi {
-  width: 69%;
-  top: 5%;
-  right: 4%;
-  transform: rotateY(-11deg) rotateZ(8deg);
-  filter: brightness(.89) saturate(.9);
-}
-.stage-cha {
-  z-index: 2;
-  width: 74%;
-  top: 26%;
-  left: -1%;
-  transform: rotateY(9deg) rotateZ(-8deg);
-}
-.stage-coffee {
-  z-index: 3;
-  width: 59%;
-  bottom: 0;
-  right: 1%;
-  transform: rotateY(-12deg) rotateZ(7deg);
-}
+.project-menu .sample-mark, .project-menu .sample-side { display: none; }
+.project-menu .sample-label { margin: .25rem 0 .45rem; }
+.project-menu .menu-face li { font-size: .78rem; }
 .studio .work {
   padding-top: clamp(2.5rem, 6vw, 5rem);
 }
@@ -111,14 +206,11 @@
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .studio .project a { border-radius: inherit; }
-.project-photo { overflow: hidden; border-bottom: 1px solid #fff5dd35; }
-.studio .project img { transition: transform .25s ease, filter .25s ease; }
 @media (hover: hover) {
   .studio .project:hover {
     transform: translateY(-.35rem);
     box-shadow: 0 3px 7px #262f251a, 0 20px 35px #262f2530;
   }
-  .studio .project a:hover img { transform: scale(1.035); }
 }
 @media (max-width: 760px) {
   .studio-stage .studio-intro {
@@ -127,12 +219,12 @@
     padding-block: 2.7rem 2.25rem;
   }
   .studio-intro .stage-copy h1 { font-size: clamp(2.85rem, 10vw, 4.25rem); }
-  .stage-art { width: min(92%, 29rem); margin-inline: auto; aspect-ratio: 1.32; }
-  .stage-cha { left: 0; }
-  .stage-coffee { bottom: 0; }
+  .stage-art { min-height: clamp(20rem, 78vw, 25rem); }
+  .sample-object { width: min(79%, 18rem); }
+  .sample-brand { font-size: clamp(1.48rem, 6vw, 2.25rem); }
   .studio .projects { gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio .project, .studio .project img { transition: none; }
-  .studio .project:hover, .studio .project a:hover img { transform: none; }
+  .studio .project, .sample-object { transition: none; }
+  .studio .project:hover { transform: none; }
 }

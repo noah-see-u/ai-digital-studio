@@ -1,0 +1,6 @@
+Chromium 159.0.8154.34
+PASS: 1440 × 1000, all four pages
+PASS: 390 × 844, all four pages
+PASS: 320 × 750, all four pages
+PASS: JavaScript-off menu, navigation and inactive enquiry controls
+PASS: extracted static archive opened via file://; all three links, filters and portfolio return links worked.

@@ -63,24 +63,28 @@ def restaurant(slug, d):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(page(f'{d["name"]} | Restaurant website demo', slug, body, d["intro"]))
 
-def menu_face(slug, data, reverse=False):
-    marks = {"cha": "翠", "sushi": "絹", "coffee": "W"}
-    face = "back" if reverse else "front"
-    items = data["items"][3:] if reverse else data["items"][:3]
+def menu_page(slug, data, category):
+    mark = {"cha": "翠", "sushi": "絹", "coffee": "W"}[slug]
+    if category is None:
+        local = data["local"]
+        subtitle = (bilingual("Sample menu", "餐牌樣本") if slug == "cha" else "Sample menu")
+        name = f'<span lang="zh-Hant">{escape(local)}</span>' if slug == "cha" else ""
+        return f"""<div class="menu-face menu-{slug} book-cover">
+          <div class="sample-mark" aria-hidden="true">{mark}</div>
+          <div class="sample-brand">{escape(data["name"])}</div>{name}
+          <div class="sample-label">{subtitle}</div>
+        </div>"""
+    if category == len(data["categories"]):
+        area = bilingual(data["area"], data.get("areaZh", ""))
+        label = bilingual("Visit", "到訪資料" if slug == "cha" else "")
+        return f'<div class="menu-face menu-{slug}"><h3>{label}</h3><p>{area}</p></div>'
+    label = bilingual(*data["categories"][category])
     rows = "".join(
         f'<li><span>{bilingual(name, local) if slug == "cha" else escape(name)}</span>'
         f'<strong>{data["currency"]}{price}</strong></li>'
-        for _, name, local, _, _, price in items
+        for group, name, local, _, _, price in data["items"] if group == category
     )
-    label = bilingual("Sample menu", "餐牌樣本" if slug == "cha" else "")
-    side = bilingual("Back" if reverse else "Front", ("背面" if reverse else "正面") if slug == "cha" else "")
-    return f"""<div class="menu-face menu-{slug} face-{face}">
-      <div class="sample-mark">{marks[slug]}</div>
-      <div class="sample-brand">{escape(data["name"])}</div>
-      <div class="sample-label">{label}</div>
-      <ul>{rows}</ul>
-      <div class="sample-side">{side}</div>
-    </div>"""
+    return f'<div class="menu-face menu-{slug}"><h3>{label}</h3><ul>{rows}</ul></div>'
 
 def studio():
     cards = ""
@@ -88,9 +92,12 @@ def studio():
     options = ""
     for i, (slug, d) in enumerate(DATA.items()):
         title = bilingual(d["name"], d["local"]) if slug == "cha" else escape(d["name"])
-        front = menu_face(slug, d)
-        back = menu_face(slug, d, reverse=True)
-        panels += f'<div class="sample-object" data-menu-model="{slug}"{" hidden" if i else ""}>{front}{back}</div>'
+        front = menu_page(slug, d, None)
+        pages = [menu_page(slug, d, category) for category in range(len(d["categories"]) + 1)]
+        spreads = f'<div class="book-spread closed" data-book-spread>{front}</div>'
+        for page_index in range(0, len(pages), 2):
+            spreads += f'<div class="book-spread" data-book-spread hidden>{pages[page_index]}{pages[page_index + 1]}</div>'
+        panels += f'<div class="sample-object" data-menu-model="{slug}"{" hidden" if i else ""}>{spreads}</div>'
         options += f'<button type="button" data-menu-choice="{slug}" aria-pressed="{str(i == 0).lower()}">{escape(d["name"])}</button>'
         cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-menu" aria-hidden="true">{front}</div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
@@ -101,16 +108,17 @@ def studio():
     <div class="stage-copy">
       <p class="eyebrow">Hospitality web design</p>
       <h1>Three places.<br><em>Three ways<br>to welcome.</em></h1>
-      <p class="lead">Turn over three sample menus, then explore the full restaurant website demos.</p>
+      <p class="lead">Open a sample menu and turn its pages, then explore the full restaurant website demos.</p>
       <a class="stage-link" href="#work">Explore the demos</a>
     </div>
     <div class="menu-viewer">
       <div class="menu-toolbar" role="group" aria-label="Choose a sample menu" data-menu-toolbar hidden>{options}</div>
-      <div class="stage-art" data-menu-stage aria-hidden="true">{panels}</div>
+      <div class="stage-art" data-menu-stage>{panels}</div>
       <div class="menu-controls" data-menu-controls hidden>
-        <p>Drag to rotate</p>
-        <button type="button" data-menu-flip>Flip menu</button>
-        <button type="button" data-menu-reset>Reset view</button>
+        <button type="button" data-menu-prev aria-label="Previous page" disabled>Previous</button>
+        <button type="button" data-menu-next aria-label="Open menu">Open menu</button>
+        <span class="book-position" data-menu-position>Cover</span>
+        <p>Swipe or drag to turn pages</p>
       </div>
       <p class="sr-only" role="status" data-menu-view-status></p>
     </div>

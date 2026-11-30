@@ -2,81 +2,101 @@
   const stage = document.querySelector("[data-menu-stage]");
   const toolbar = document.querySelector("[data-menu-toolbar]");
   const controls = document.querySelector("[data-menu-controls]");
-  const flip = document.querySelector("[data-menu-flip]");
-  const reset = document.querySelector("[data-menu-reset]");
+  const previous = controls.querySelector("[data-menu-prev]");
+  const next = controls.querySelector("[data-menu-next]");
+  const position = controls.querySelector("[data-menu-position]");
   const status = document.querySelector("[data-menu-view-status]");
   const buttons = [...toolbar.querySelectorAll("[data-menu-choice]")];
   const models = [...stage.querySelectorAll("[data-menu-model]")];
-  const initial = { pitch: -9, yaw: -16 };
-  let model = models[0];
-  let rotation = {...initial};
-  let pointer = null;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let selected = 0;
+  let current = 0;
+  let pointer;
+  let sheet;
 
-  function apply() {
-    model.style.setProperty("--pitch", `${rotation.pitch}deg`);
-    model.style.setProperty("--yaw", `${rotation.yaw}deg`);
+  function showPage(announce = true) {
+    const spreads = [...models[selected].children].filter(child => child.hasAttribute("data-book-spread"));
+    spreads.forEach((spread, index) => { spread.hidden = index !== current; });
+    previous.disabled = current === 0;
+    next.disabled = current === spreads.length - 1;
+    next.textContent = current === 0 ? "Open menu" : "Next";
+    next.setAttribute("aria-label", current === 0 ? "Open menu" : "Next page");
+    position.textContent = current === 0 ? "Cover" : `${current} / ${spreads.length - 1}`;
+    if (announce) {
+      const page = spreads[current];
+      const headings = [...page.querySelectorAll("h3")].map(heading => heading.textContent.trim());
+      status.textContent = `${buttons[selected].textContent.trim()}: ${headings.join(", ") || "cover"}.`;
+    }
   }
 
-  function announceView() {
-    const front = Math.cos(rotation.yaw * Math.PI / 180) >= 0;
-    const selected = buttons.find(button => button.getAttribute("aria-pressed") === "true");
-    status.textContent = `${selected.textContent.trim()} menu, ${front ? "front" : "back"} view.`;
+  function turn(direction) {
+    if ((direction < 0 && previous.disabled) || (direction > 0 && next.disabled)) return;
+    const model = models[selected];
+    const spreads = model.querySelectorAll("[data-book-spread]");
+    const oldPage = spreads[current];
+    const newPage = spreads[current + direction];
+    const from = direction > 0 ? oldPage.lastElementChild : newPage.lastElementChild;
+    const back = direction > 0 ? newPage.firstElementChild : oldPage.firstElementChild;
+
+    sheet?.remove();
+    if (!reducedMotion.matches) {
+      const turning = document.createElement("div");
+      turning.className = direction > 0 ? "turn-sheet" : "turn-sheet reverse";
+      turning.setAttribute("aria-hidden", "true");
+      turning.append(from.cloneNode(true), back.cloneNode(true));
+      model.append(turning);
+      turning.addEventListener("animationend", () => turning.remove(), {once: true});
+      sheet = turning;
+    }
+    current += direction;
+    showPage();
+    const used = direction > 0 ? next : previous;
+    if (document.activeElement === used && used.disabled) {
+      (direction > 0 ? previous : next).focus();
+    }
   }
 
-  function resetView() {
-    rotation = {...initial};
-    apply();
-    announceView();
-  }
-
-  for (const button of buttons) {
+  buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      for (const choice of buttons) choice.setAttribute("aria-pressed", String(choice === button));
-      model.hidden = true;
-      model = models.find(item => item.dataset.menuModel === button.dataset.menuChoice);
-      resetView();
-      model.hidden = false;
+      if (index === selected) return;
+      sheet?.remove();
+      models[selected].hidden = true;
+      buttons[selected].setAttribute("aria-pressed", "false");
+      selected = index;
+      current = 0;
+      models[selected].hidden = false;
+      button.setAttribute("aria-pressed", "true");
+      showPage();
     });
-  }
-
-  flip.addEventListener("click", () => {
-    const front = Math.cos(rotation.yaw * Math.PI / 180) >= 0;
-    const turns = Math.round((rotation.yaw - initial.yaw) / 360);
-    rotation = {pitch: initial.pitch, yaw: initial.yaw + 360 * turns + (front ? 180 : 0)};
-    apply();
-    announceView();
   });
 
-  reset.addEventListener("click", resetView);
-
+  previous.addEventListener("click", () => turn(-1));
+  next.addEventListener("click", () => turn(1));
   stage.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0 || pointer) return;
     pointer = {id: event.pointerId, x: event.clientX, y: event.clientY};
     stage.setPointerCapture(event.pointerId);
     stage.classList.add("is-dragging");
   });
-
-  stage.addEventListener("pointermove", event => {
+  function clearPointer(event) {
     if (pointer?.id !== event.pointerId) return;
-    rotation.yaw += (event.clientX - pointer.x) * 1.05;
-    const pitch = rotation.pitch - (event.clientY - pointer.y) * .3;
-    rotation.pitch = Math.max(-30, Math.min(30, pitch));
-    pointer.x = event.clientX;
-    pointer.y = event.clientY;
-    apply();
-  });
-
-  function stopDragging(event) {
-    if (pointer?.id !== event.pointerId) return;
-    pointer = null;
+    pointer = undefined;
     stage.classList.remove("is-dragging");
-    announceView();
   }
+  stage.addEventListener("pointerup", event => {
+    if (pointer?.id !== event.pointerId) return;
+    const horizontal = event.clientX - pointer.x;
+    const vertical = event.clientY - pointer.y;
+    clearPointer(event);
+    if (Math.abs(horizontal) >= 38 && Math.abs(horizontal) > Math.abs(vertical)) {
+      turn(horizontal < 0 ? 1 : -1);
+    }
+  });
+  stage.addEventListener("pointercancel", clearPointer);
+  stage.addEventListener("lostpointercapture", clearPointer);
 
-  stage.addEventListener("pointerup", stopDragging);
-  stage.addEventListener("pointercancel", stopDragging);
-  stage.addEventListener("lostpointercapture", stopDragging);
-  stage.classList.add("can-rotate");
+  showPage(false);
+  stage.classList.add("can-turn");
   toolbar.hidden = false;
   controls.hidden = false;
 })();

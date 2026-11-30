@@ -1,4 +1,4 @@
-/* The homepage presents the sample menus as rotatable printed cards. */
+/* The homepage presents the sample menus as bound menu booklets. */
 .studio .header {
   background: #18231e;
   color: #faf2df;
@@ -70,91 +70,106 @@
 }
 .menu-controls p { color: #e6e5d6; font-size: .875rem; margin-right: .3rem; }
 .menu-toolbar button:hover, .menu-controls button:hover { border-color: #fff4de; }
+[data-menu-controls] { min-height: 4.6rem; }
+.menu-controls button:disabled { opacity: .55; cursor: default; }
+.menu-controls p { flex-basis: 100%; text-align: center; margin: 0; }
+.book-position { font-size: .875rem; min-width: 4rem; text-align: center; }
 .stage-art {
   display: grid;
   place-items: center;
-  min-height: clamp(23rem, 36vw, 32rem);
-  padding-block: 1.25rem;
-  perspective: 830px;
-  background: radial-gradient(ellipse at center, #b5af762b 0%, transparent 66%);
+  padding-block: 1.2rem;
+  background: radial-gradient(ellipse at center, #b5af7635 0%, transparent 70%);
 }
-.stage-art.can-rotate { cursor: grab; touch-action: pan-y; user-select: none; }
+.stage-art.can-turn { cursor: grab; touch-action: pan-y; user-select: none; }
 .stage-art.is-dragging { cursor: grabbing; }
 .sample-object {
-  --pitch: -9deg;
-  --yaw: -16deg;
   position: relative;
-  width: min(77%, 23rem);
-  aspect-ratio: 1 / 1.17;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--pitch)) rotateY(var(--yaw));
-  transition: transform .36s ease-out;
+  width: min(100%, 36rem);
+  perspective: 1150px;
+  --book-height: clamp(20rem, 31vw, 26rem);
 }
-.is-dragging .sample-object { transition: none; }
+.book-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: var(--book-height);
+  filter: drop-shadow(0 1.2rem 1.35rem #101711aa);
+}
+.book-spread.closed .book-cover { grid-column: 2; }
+.book-spread.closed { transform: translateX(-18%); }
 .menu-face {
   --menu-bg: #f5e9cb;
   --menu-text: #153b2e;
   --menu-line: #658471;
+  position: relative;
+  min-width: 0;
   box-sizing: border-box;
-  padding: clamp(.8rem, 2.25vw, 1.65rem);
+  padding: clamp(.65rem, 2vw, 1.35rem);
   color: var(--menu-text);
   background: var(--menu-bg);
-  border: 5px double var(--menu-line);
-  border-radius: .26rem;
+  border: 1px solid var(--menu-line);
+  box-shadow: inset -.35rem 0 .65rem #24190622;
+  border-radius: .23rem .04rem .04rem .23rem;
 }
-.sample-object .menu-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  box-shadow: 0 1.1rem 2.1rem #0b100c70;
+.book-spread .menu-face:nth-child(2) {
+  border-radius: .04rem .23rem .23rem .04rem;
+  box-shadow: inset .35rem 0 .65rem #24190626, .2rem .2rem 0 #c1b39d, .38rem .32rem 0 #887b66;
 }
-.sample-object::before,
-.sample-object::after {
-  content: "";
-  position: absolute;
-  inset-block: .22rem;
-  width: 4px;
-  background: #b7a581;
-  transform: rotateY(90deg);
-}
-.sample-object::before { left: -2px; }
-.sample-object::after { right: -2px; }
-.sample-object .face-front { transform: translateZ(2px); }
-.sample-object .face-back { transform: rotateY(180deg) translateZ(2px); }
-.menu-sushi { --menu-bg: #22201e; --menu-text: #fff4df; --menu-line: #ad8171; }
+.menu-sushi { --menu-bg: #eee6dd; --menu-text: #342620; --menu-line: #ad8171; }
 .menu-coffee { --menu-bg: #f3d8ba; --menu-text: #532a20; --menu-line: #ad6955; }
+.book-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 5px double currentColor;
+  box-shadow: inset .65rem 0 #06130e40, .28rem .22rem 0 #c4b79c, .47rem .36rem 0 #968768;
+  background: radial-gradient(ellipse at 74% 24%, #ffffff0f, transparent 65%), var(--menu-bg);
+}
+.book-cover.menu-cha { --menu-bg: #244d3d; --menu-text: #f8e7be; }
+.book-cover.menu-sushi { --menu-bg: #272220; --menu-text: #fff0d5; }
+.book-cover.menu-coffee { --menu-bg: #a55c46; --menu-text: #fff2dc; }
 .sample-mark {
-  width: 2.05rem;
-  height: 2.05rem;
+  width: 2.5rem;
+  height: 2.5rem;
   display: grid;
   place-items: center;
-  border: 1px solid var(--menu-line);
-  margin-bottom: .5rem;
-  font: 700 1.12rem/1 Georgia, serif;
+  border: 1px solid currentColor;
+  margin-bottom: .85rem;
+  font: 700 1.22rem/1 Georgia, serif;
 }
 .menu-coffee .sample-mark { border-radius: 50%; }
-.sample-brand { font: 600 clamp(1.25rem, 2.9vw, 2.45rem)/1.05 Fraunces, Georgia, serif; letter-spacing: -.055em; }
+.sample-brand { font: 600 clamp(1.45rem, 3.25vw, 3rem)/1.04 Fraunces, Georgia, serif; letter-spacing: -.045em; }
 .menu-sushi .sample-brand { font-family: "Cormorant Garamond", Georgia, serif; }
-.sample-label {
-  font-size: .72rem;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: .1em;
-  margin: .55rem 0 .75rem;
-}
+.book-cover [lang] { margin-top: .38rem; }
+.sample-label { font-size: .75rem; text-transform: uppercase; font-weight: 700; letter-spacing: .12em; margin-top: .75rem; }
+.menu-face h3 { font: 650 clamp(1.05rem, 2vw, 1.85rem)/1.12 Fraunces, Georgia, serif; margin: .65rem 0 1rem; }
+.menu-face h3 + p { font-size: .9rem; }
 .menu-face ul { list-style: none; padding: 0; }
 .menu-face li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .28rem;
+  display: grid;
+  gap: .15rem;
   border-top: 1px solid var(--menu-line);
-  padding-block: .43rem;
-  font-size: clamp(.77rem, 1.15vw, .95rem);
-  line-height: 1.26;
+  padding-block: .55rem;
+  font-size: clamp(.83rem, 1.15vw, .98rem);
+  line-height: 1.3;
 }
-.menu-face .zh { font-size: .85em; }
-.menu-face strong { flex-shrink: 0; }
+.menu-face .zh { font-size: .87em; }
+.menu-face li .zh { display: block; }
+.menu-face strong { font-variant-numeric: tabular-nums; }
+.turn-sheet {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 0 50%;
+  pointer-events: none;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: turn-sheet .52s cubic-bezier(.45, .08, .26, .97) both;
+}
+.turn-sheet.reverse { animation-direction: reverse; }
+.turn-sheet .menu-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.turn-sheet .menu-face:nth-child(2) { transform: rotateY(180deg); }
+@keyframes turn-sheet { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
 .project-menu {
   display: grid;
   place-items: center;
@@ -166,26 +181,16 @@
 .project-sushi .project-menu { background: #776761; }
 .project-coffee .project-menu { background: #b87b60; }
 .project-menu .menu-face {
-  width: min(89%, 15rem);
-  padding: .65rem .78rem;
-  box-shadow: 0 .45rem .8rem #1b130d5c;
+  width: min(75%, 11rem);
+  min-height: 13rem;
+  padding: .65rem;
+  box-shadow: 0 .45rem .8rem #1b130d5c, .18rem .18rem 0 #d9c8a5;
   transform: rotate(-5deg);
 }
 .project-sushi .menu-face { transform: rotate(4deg); }
 .project-coffee .menu-face { transform: rotate(-3deg); }
-.project-menu .sample-brand { font-size: 1.34rem; }
-.sample-side {
-  position: absolute;
-  inset: auto 1rem .75rem;
-  border-top: 1px solid var(--menu-line);
-  padding-top: .3rem;
-  font-size: .72rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-}
-.project-menu .sample-mark, .project-menu .sample-side { display: none; }
-.project-menu .sample-label { margin: .25rem 0 .45rem; }
-.project-menu .menu-face li { font-size: .78rem; }
+.project-menu .sample-brand { font-size: 1.45rem; }
+.project-menu .sample-label { margin-top: .5rem; }
 .studio .work {
   padding-top: clamp(2.5rem, 6vw, 5rem);
 }
@@ -219,12 +224,12 @@
     padding-block: 2.7rem 2.25rem;
   }
   .studio-intro .stage-copy h1 { font-size: clamp(2.85rem, 10vw, 4.25rem); }
-  .stage-art { min-height: clamp(20rem, 78vw, 25rem); }
-  .sample-object { width: min(79%, 18rem); }
-  .sample-brand { font-size: clamp(1.48rem, 6vw, 2.25rem); }
+  .sample-object { --book-height: clamp(17.5rem, 70vw, 23rem); }
+  .sample-brand { font-size: clamp(1.35rem, 6vw, 2.25rem); }
   .studio .projects { gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio .project, .sample-object { transition: none; }
+  .studio .project { transition: none; }
+  .turn-sheet { display: none; }
   .studio .project:hover { transform: none; }
 }

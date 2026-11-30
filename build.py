@@ -60,12 +60,24 @@ def restaurant(slug, d):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(page(f'{d["name"]} | Restaurant website demo', slug, body, d["intro"]))
 
+def menu_item_label(slug, name, local):
+    if slug == "cha":
+        return bilingual(name, local)
+    if slug == "sushi" and local:
+        return f'{escape(name)} <span class="menu-japanese" lang="ja">{escape(local)}</span>'
+    return escape(name)
+
 def menu_page(slug, data, category):
     mark = {"cha": "翠", "sushi": "絹", "coffee": "W"}[slug]
     if category is None:
         local = data["local"]
         subtitle = (bilingual("Sample menu", "餐牌樣本") if slug == "cha" else "Sample menu")
-        name = f'<span lang="zh-Hant">{escape(local)}</span>' if slug == "cha" else ""
+        names = {
+            "cha": f'<span lang="zh-Hant">{escape(local)}</span>',
+            "sushi": '<span lang="ja">お品書き</span>',
+            "coffee": '<span>Specialty coffee &amp; brunch</span>',
+        }
+        name = names[slug]
         return f"""<div class="menu-face menu-{slug} book-cover">
           <div class="sample-mark" aria-hidden="true">{mark}</div>
           <div class="sample-brand">{escape(data["name"])}</div>{name}
@@ -77,8 +89,11 @@ def menu_page(slug, data, category):
         label = bilingual("Visit", "到訪資料" if slug == "cha" else "")
         return f'<div class="menu-face menu-{slug}"><h3>{label}</h3><p>{area}</p></div>'
     label = bilingual(*data["categories"][category])
+    if slug == "sushi":
+        japanese = ("握り", "小皿料理", "お飲み物")[category]
+        label += f' <span class="menu-japanese" lang="ja">{japanese}</span>'
     rows = "".join(
-        f'<li><span>{bilingual(name, local) if slug == "cha" else escape(name)}</span>'
+        f'<li><span>{menu_item_label(slug, name, local)}</span>'
         f'<strong>{data["currency"]}{price}</strong></li>'
         for group, name, local, _, _, price in data["items"] if group == category
     )

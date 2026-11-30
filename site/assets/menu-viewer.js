@@ -13,6 +13,7 @@
   let current = 0;
   let pointer;
   let sheet;
+  let queuedTurn = 0;
 
   function showPage(announce = true) {
     const spreads = [...models[selected].children].filter(child => child.hasAttribute("data-book-spread"));
@@ -31,6 +32,10 @@
 
   function turn(direction) {
     if ((direction < 0 && previous.disabled) || (direction > 0 && next.disabled)) return;
+    if (sheet) {
+      queuedTurn = direction;
+      return;
+    }
     const model = models[selected];
     const spreads = model.querySelectorAll("[data-book-spread]");
     const oldPage = spreads[current];
@@ -38,15 +43,28 @@
     const from = direction > 0 ? oldPage.lastElementChild : newPage.lastElementChild;
     const back = direction > 0 ? newPage.firstElementChild : oldPage.firstElementChild;
 
-    sheet?.remove();
     if (!reducedMotion.matches) {
       const turning = document.createElement("div");
       turning.className = direction > 0 ? "turn-sheet" : "turn-sheet reverse";
+      if (oldPage.classList.contains("closed") || newPage.classList.contains("closed")) {
+        turning.classList.add("cover-turn");
+      }
       turning.setAttribute("aria-hidden", "true");
       turning.append(from.cloneNode(true), back.cloneNode(true));
       model.append(turning);
-      turning.addEventListener("animationend", () => turning.remove(), {once: true});
       sheet = turning;
+      turning.getAnimations()[0]?.finished.catch(() => {}).then(() => {
+        if (sheet !== turning) return;
+        turning.remove();
+        sheet = undefined;
+        const pending = queuedTurn;
+        queuedTurn = 0;
+        if (pending) turn(pending);
+      });
+      if (!turning.getAnimations().length) {
+        turning.remove();
+        sheet = undefined;
+      }
     }
     current += direction;
     showPage();
@@ -60,6 +78,8 @@
     button.addEventListener("click", () => {
       if (index === selected) return;
       sheet?.remove();
+      sheet = undefined;
+      queuedTurn = 0;
       models[selected].hidden = true;
       buttons[selected].setAttribute("aria-pressed", "false");
       selected = index;

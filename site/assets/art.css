@@ -278,3 +278,16 @@ body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
 .cha .hero .restaurant-preview .menu-face { transform: rotateX(7deg) rotateZ(-4deg); }
 .sushi .hero .restaurant-preview .menu-face { transform: rotateX(8deg) rotateZ(3deg); }
 .coffee .hero .restaurant-preview .menu-face { transform: rotateX(7deg) rotateZ(-3deg); }
+
+.restaurant-preview .menu-japanese { display: block; font-size: .72em; }
+.cha .hero .restaurant-preview {
+  background-image: url("material-grain.png"),
+    repeating-linear-gradient(0deg, transparent 0 1.8rem, #59684924 1.8rem calc(1.8rem + 1px)),
+    repeating-linear-gradient(90deg, transparent 0 1.8rem, #59684924 1.8rem calc(1.8rem + 1px));
+}
+.sushi .hero .restaurant-preview .menu-face { border-left-color: #974f42; }
+.coffee .hero .restaurant-preview {
+  background-image: url("material-grain.png"),
+    repeating-linear-gradient(102deg, #5f30231a 0 1px, transparent 2px 7px),
+    radial-gradient(ellipse at 23% 12%, #fff2, transparent 68%);
+}

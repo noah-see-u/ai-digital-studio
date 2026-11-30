@@ -40,6 +40,7 @@ async function run() {
       const previous = page.locator('[data-menu-prev]');
       const position = page.locator('[data-menu-position]');
       const stage = page.locator('[data-menu-stage]');
+      const finishTurn = () => page.locator(".turn-sheet").waitFor({state: "hidden"});
       for (const slug of routes) {
         await page.locator(`[data-menu-choice="${slug}"]`).click();
         assert.equal(await model.getAttribute("data-menu-model"), slug);
@@ -51,12 +52,16 @@ async function run() {
         for (const price of await model.locator("[data-book-spread]:visible strong").allTextContents()) {
           assert.match(price, /^A\$\d+\.\d{2}$/);
         }
+        await finishTurn();
         await next.press("Space");
         assert.equal(await position.textContent(), "2 / 2");
         assert(await next.isDisabled());
         assert.equal(await model.locator("[data-book-spread]:visible li").count(), 2);
+        await finishTurn();
         await previous.press("Enter");
+        await finishTurn();
         await previous.press("Enter");
+        await finishTurn();
         assert.equal(await position.textContent(), "Cover");
       }
       await stage.scrollIntoViewIfNeeded();
@@ -76,6 +81,9 @@ async function run() {
         await page.mouse.up();
       }
       assert.equal(await position.textContent(), "1 / 2");
+      await next.press("Enter");
+      await page.waitForFunction(() => document.querySelector("[data-menu-position]").textContent === "2 / 2");
+      await finishTurn();
       assert.equal(await page.locator(".studio img").count(), 0);
 
       for (const slug of routes) {

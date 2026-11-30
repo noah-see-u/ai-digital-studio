@@ -393,3 +393,48 @@
   .book-spread.closed { transform: translateX(-20%) rotateZ(-3deg); }
   .stage-art { padding-inline: .3rem; }
 }
+
+/* The moving leaf shares the spine of the open book and the cover's resting offset. */
+.turn-sheet { animation-duration: .49s; animation-timing-function: cubic-bezier(.36, .05, .28, 1); }
+.turn-sheet.cover-turn { animation-name: turn-cover; }
+@keyframes turn-cover {
+  from { transform: translateX(-36%) rotateZ(-4deg) rotateY(0deg); }
+  to { transform: translateX(0) rotateZ(0) rotateY(-180deg); }
+}
+@media (max-width: 760px) {
+  @keyframes turn-cover {
+    from { transform: translateX(-40%) rotateZ(-3deg) rotateY(0deg); }
+    to { transform: translateX(0) rotateZ(0) rotateY(-180deg); }
+  }
+}
+
+.menu-japanese { display: block; font-size: .79em; }
+.book-cover.menu-cha::after,
+.book-cover.menu-sushi::after,
+.book-cover.menu-coffee::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+.book-cover.menu-cha::after {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 12px, #dfc47e25 13px 14px),
+    repeating-linear-gradient(90deg, transparent 0 12px, #dfc47e25 13px 14px);
+  mask-image: linear-gradient(135deg, #000 0%, transparent 32%, transparent 71%, #000);
+}
+.book-cover.menu-sushi::after {
+  background-image: radial-gradient(circle at 50% 100%, transparent 0 7px, #f1c9a241 7.5px 8px, transparent 8.5px 11px, #f1c9a241 11.5px 12px, transparent 12.5px);
+  background-size: 24px 13px;
+  mask-image: linear-gradient(0deg, #000 0%, transparent 29%);
+}
+.book-cover.menu-coffee::after {
+  background: radial-gradient(circle at 12% 18%, #f5ce8db0 0 1.4px, transparent 2px),
+              radial-gradient(circle at 17% 13%, #f5ce8db0 0 1.2px, transparent 2px),
+              radial-gradient(circle at 83% 83%, #f5ce8db0 0 1.4px, transparent 2px),
+              radial-gradient(circle at 88% 78%, #f5ce8db0 0 1.2px, transparent 2px),
+              radial-gradient(ellipse at 18% 20%, #eebd8357, transparent 25%),
+              radial-gradient(ellipse at 84% 81%, #eebd8357, transparent 23%);
+}
+.book-cover.menu-coffee .sample-brand + span { margin-top: .45rem; font-size: .76rem; }

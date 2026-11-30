@@ -173,3 +173,52 @@ body.sushi { --head: "Cormorant Garamond", Baskerville, Georgia, serif; }
 @media (prefers-reduced-motion: reduce) {
   .project img { transition: none; }
 }
+
+.hero .restaurant-preview {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  padding: clamp(1.2rem, 4vw, 3.5rem);
+  background: radial-gradient(ellipse at 70% 20%, #567760, #1a382e);
+  border: 1px solid #627b61;
+  border-radius: 0;
+}
+.sushi .hero .restaurant-preview {
+  background: radial-gradient(ellipse at 64% 30%, #463c36, #181614);
+  border-color: #806459;
+}
+.coffee .hero .restaurant-preview {
+  background: radial-gradient(ellipse at 65% 15%, #bd8264, #81503d);
+  border-color: #9e6350;
+  border-radius: 45% 45% .75rem .75rem / 24% 24% .75rem .75rem;
+}
+.hero .restaurant-preview .menu-face {
+  width: min(94%, 25rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #183d30;
+  background: #f5eacb;
+  border: 4px double currentColor;
+  border-radius: .15rem;
+  box-shadow: .35rem .35rem 0 #0003, .65rem 1rem 1.75rem #1118;
+  transform: rotate(-3deg);
+}
+.sushi .hero .restaurant-preview .menu-face { color: #453128; background: #f1e8de; transform: rotate(2deg); }
+.coffee .hero .restaurant-preview .menu-face { color: #532a20; background: #ffe3bd; }
+.restaurant-preview h3 { font: 650 clamp(1.4rem, 3vw, 2.5rem)/1.07 var(--head); margin-bottom: 1rem; }
+.restaurant-preview ul { list-style: none; padding: 0; }
+.restaurant-preview li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  padding-block: .62rem;
+  border-top: 1px solid currentColor;
+}
+.restaurant-preview li .zh { display: block; font-size: .89em; }
+.restaurant-preview li strong { flex-shrink: 0; }
+.hero .restaurant-preview figcaption {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: #fff4df;
+}

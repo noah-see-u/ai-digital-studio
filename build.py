@@ -27,11 +27,8 @@ def restaurant(slug, d):
         "sushi": f'<span class="wordmark-symbol" aria-hidden="true">{d["local"]}</span>',
         "coffee": '<span class="wordmark-symbol" aria-hidden="true">W</span>',
     }
-    signature = {
-        "cha": t("Pineapple bun & milk tea", "菠蘿油與港式奶茶"),
-        "sushi": t("Tuna, salmon & scallop nigiri"),
-        "coffee": t("Flat white & toasted banana bread"),
-    }[slug]
+    preview = menu_page(slug, d, 0)
+    preview_caption = t("Sample menu", "餐牌樣本")
     buttons = f'<button type="button" data-filter="all" aria-pressed="true">{t("All","全部")}</button>'
     buttons += "".join(f'<button type="button" data-filter="{i}" aria-pressed="false">{t(*category) if slug == "cha" else escape(category[0])}</button>' for i,category in enumerate(d["categories"]))
     items = ""
@@ -53,7 +50,7 @@ def restaurant(slug, d):
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>{t("Explore","瀏覽")}</button>
 <nav id="navigation" aria-label="Main navigation"><a href="#menu">{t("Menu","餐牌")}</a><a href="#visit">{t("Visit","到訪")}</a><a class="nav-cta" href="#reservation">{t("Table enquiry","訂枱查詢")}</a></nav></div></header>
 <main id="main">
-<section class="hero shell"><div class="hero-copy"><p class="eyebrow">{t(d["place"], value=d.get("placeZh"))}</p><h1>{t(d["tag"], value=d.get("tagZh"))}</h1><p class="lead">{t(d["intro"], value=d.get("introZh"))}</p><a class="action" href="#menu">{t("Explore the menu","睇餐牌")}</a></div><figure><div class="hero-photo"><img src="../assets/{slug}.jpg" alt="{escape(d["alt"], quote=True)}" width="1350" height="900" fetchpriority="high"></div><figcaption>{signature}</figcaption></figure></section>
+<section class="hero shell"><div class="hero-copy"><p class="eyebrow">{t(d["place"], value=d.get("placeZh"))}</p><h1>{t(d["tag"], value=d.get("tagZh"))}</h1><p class="lead">{t(d["intro"], value=d.get("introZh"))}</p><a class="action" href="#menu">{t("Explore the menu","睇餐牌")}</a></div><figure class="restaurant-preview">{preview}<figcaption>{preview_caption}</figcaption></figure></section>
 <section id="menu" class="menu-section"><div class="shell section-inner menu-frame"><div class="menu-heading"><h2>{t("On the menu","餐牌")}</h2><div class="filters" role="group" aria-label="{t('Menu categories')}" hidden>{buttons}</div></div><p class="sr-only" role="status" data-menu-status></p><ul class="menu-list">{items}</ul></div></section>
 <section id="visit" class="visit shell section-inner"><div><h2>{t("Plan a visit","到訪資料")}</h2><p>{t("Sample information for this fictional venue.","以下為虛構餐廳的示範資料。")}</p></div><div><h3>{t("Sample hours","示範營業時間")}</h3><dl>{hours}</dl></div><div><h3>{t("Area & contact","地區及聯絡")}</h3><p>{t(d["area"], value=d.get("areaZh"))}<br>{t("Illustrative neighbourhood only","僅作地區示例")}</p><span class="sample-email">hello@{slug}.example</span></div></section>
 <section id="reservation" class="booking"><div class="shell section-inner booking-grid"><div><h2>{t("Table enquiry","訂枱查詢")}</h2><p id="demo-note">{t("Demo only. Try a sample date, time and party size. Nothing is sent or saved.","只供示範。可選擇日期、時間及人數，資料不會傳送或儲存。")}</p></div><form aria-describedby="demo-note"><div class="form-fields"><label>{t("Date","日期")}<input type="date" id="date" required></label><label>{t("Time","時間")}<select id="time" required><option value="">{choose}</option>{slots}</select></label><label>{t("Guests","人數")}<select id="guests" required>{guests}</select></label></div><button class="action" type="submit" disabled>{t("Preview demo enquiry","預覽示範查詢")}</button><noscript><p>{t("Enable JavaScript to preview an enquiry.","請啟用 JavaScript 以預覽查詢。")}</p></noscript><p class="form-result" role="status" hidden></p></form></div></section>

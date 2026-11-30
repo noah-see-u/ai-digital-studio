@@ -32,7 +32,7 @@ Later pushes to `main` rebuild all four pages and run the desktop and mobile Chr
 
 ## Visual provenance
 
-The menu visuals are rendered directly from the fictional menus in `content.json`. The current website and download packages use menu previews throughout.
+The menu visuals are rendered directly from the fictional menus in `content.json`. The current website and download packages use menu previews throughout. The homepage Jade Window viewer uses a 61-frame Blender render sequence with a closer, near-frontal camera. The book follows pointer movement and the open spread is repeated as selectable large-print HTML. The original Blender prototype and source scene are kept separately.
 
 DM Sans, Fraunces and Cormorant Garamond are bundled as Latin WOFF2 files under the SIL Open Font License 1.1. The site uses system fallbacks for Chinese and Japanese. The original license notices are in `site/assets/fonts/`. [DM Sans](https://github.com/google/fonts/tree/main/ofl/dmsans) · [Fraunces](https://github.com/google/fonts/tree/main/ofl/fraunces) · [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond)
 

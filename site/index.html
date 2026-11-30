@@ -13,12 +13,21 @@
     </div>
     <div class="menu-viewer">
       <div class="menu-toolbar" role="group" aria-label="Choose a sample menu" data-menu-toolbar hidden><button type="button" data-menu-choice="cha" aria-pressed="true">Jade Window</button><button type="button" data-menu-choice="sushi" aria-pressed="false">Kinu Counter</button><button type="button" data-menu-choice="coffee" aria-pressed="false">Wattle &amp; Steam</button></div>
-      <div class="stage-art" data-menu-stage><div class="sample-object" data-menu-model="cha"><div class="book-spread closed" data-book-spread><div class="menu-face menu-cha book-cover">
+      <div class="menu-controls" data-menu-controls hidden>
+        <button type="button" data-menu-prev aria-label="Previous page" disabled>Previous</button>
+        <button type="button" data-menu-next aria-label="Open menu">Open menu</button>
+        <span class="book-position" data-menu-position>Cover</span>
+        <p>Swipe or drag to turn pages · Prices in AUD</p>
+      </div>
+      <div class="stage-art" data-menu-stage><div class="jade-model" data-menu-model="cha"><div class="jade-surface" data-jade-surface>
+              <img src="assets/jade-book/00.jpg" width="880" height="704" draggable="false" alt="Jade-green cloth menu with gold Chinese lettering and a layered paper edge">
+              <canvas width="880" height="704" hidden aria-hidden="true"></canvas>
+            </div><div class="jade-readable"><p class="jade-print-label">Large-print menu <span lang="zh-Hant">大字餐牌</span></p><div class="book-spread closed" data-book-spread><div class="menu-face menu-cha book-cover">
           <div class="sample-mark" aria-hidden="true">翠</div>
           <div class="sample-brand">Jade Window</div><span lang="zh-Hant">翠窗茶餐廳</span>
           <div class="sample-label">Sample menu <span class="zh" lang="zh-Hant">餐牌樣本</span></div>
           <div class="cover-place">Kowloon</div>
-        </div></div><div class="book-spread" data-book-spread hidden><div class="menu-face menu-cha"><h3>Buns &amp; toast <span class="zh" lang="zh-Hant">麵包多士</span></h3><ul><li><span>Pineapple bun with butter <span class="zh" lang="zh-Hant">菠蘿油</span></span><strong>A$6.50</strong></li><li><span>Hong Kong French toast <span class="zh" lang="zh-Hant">港式西多士</span></span><strong>A$9.50</strong></li></ul></div><div class="menu-face menu-cha"><h3>Rice &amp; noodles <span class="zh" lang="zh-Hant">飯麵</span></h3><ul><li><span>Tomato and beef rice <span class="zh" lang="zh-Hant">鮮茄牛肉飯</span></span><strong>A$16.50</strong></li><li><span>Satay beef noodles <span class="zh" lang="zh-Hant">沙嗲牛肉麵</span></span><strong>A$13.50</strong></li></ul></div></div><div class="book-spread" data-book-spread hidden><div class="menu-face menu-cha"><h3>Drinks <span class="zh" lang="zh-Hant">飲品</span></h3><ul><li><span>Silk-stocking milk tea <span class="zh" lang="zh-Hant">絲襪奶茶</span></span><strong>A$5.50</strong></li><li><span>Yuen yeung <span class="zh" lang="zh-Hant">鴛鴦</span></span><strong>A$6.00</strong></li></ul></div><div class="menu-face menu-cha"><h3>Visit <span class="zh" lang="zh-Hant">到訪資料</span></h3><p>Sham Shui Po, Kowloon <span class="zh" lang="zh-Hant">九龍深水埗</span></p></div></div></div><div class="sample-object" data-menu-model="sushi" hidden><div class="book-spread closed" data-book-spread><div class="menu-face menu-sushi book-cover">
+        </div></div><div class="book-spread" data-book-spread hidden><div class="menu-face menu-cha"><h3>Buns &amp; toast <span class="zh" lang="zh-Hant">麵包多士</span></h3><ul><li><span>Pineapple bun with butter <span class="zh" lang="zh-Hant">菠蘿油</span></span><strong>A$6.50</strong></li><li><span>Hong Kong French toast <span class="zh" lang="zh-Hant">港式西多士</span></span><strong>A$9.50</strong></li></ul></div><div class="menu-face menu-cha"><h3>Rice &amp; noodles <span class="zh" lang="zh-Hant">飯麵</span></h3><ul><li><span>Tomato and beef rice <span class="zh" lang="zh-Hant">鮮茄牛肉飯</span></span><strong>A$16.50</strong></li><li><span>Satay beef noodles <span class="zh" lang="zh-Hant">沙嗲牛肉麵</span></span><strong>A$13.50</strong></li></ul></div></div><div class="book-spread" data-book-spread hidden><div class="menu-face menu-cha"><h3>Drinks <span class="zh" lang="zh-Hant">飲品</span></h3><ul><li><span>Silk-stocking milk tea <span class="zh" lang="zh-Hant">絲襪奶茶</span></span><strong>A$5.50</strong></li><li><span>Yuen yeung <span class="zh" lang="zh-Hant">鴛鴦</span></span><strong>A$6.00</strong></li></ul></div><div class="menu-face menu-cha"><h3>Visit <span class="zh" lang="zh-Hant">到訪資料</span></h3><p>Sham Shui Po, Kowloon <span class="zh" lang="zh-Hant">九龍深水埗</span></p></div></div></div></div><div class="sample-object" data-menu-model="sushi" hidden><div class="book-spread closed" data-book-spread><div class="menu-face menu-sushi book-cover">
           <div class="sample-mark" aria-hidden="true">絹</div>
           <div class="sample-brand">Kinu Counter</div><span lang="ja">お品書き</span>
           <div class="sample-label">Sample menu</div>
@@ -29,12 +38,6 @@
           <div class="sample-label">Sample menu</div>
           <div class="cover-place">Melbourne</div>
         </div></div><div class="book-spread" data-book-spread hidden><div class="menu-face menu-coffee"><h3>Coffee</h3><ul><li><span>Flat white</span><strong>A$5.50</strong></li><li><span>Batch brew</span><strong>A$6.00</strong></li></ul></div><div class="menu-face menu-coffee"><h3>Brunch</h3><ul><li><span>Chilli eggs</span><strong>A$19.00</strong></li><li><span>Mushrooms on toast</span><strong>A$21.00</strong></li></ul></div></div><div class="book-spread" data-book-spread hidden><div class="menu-face menu-coffee"><h3>Something sweet</h3><ul><li><span>Banana bread</span><strong>A$8.00</strong></li><li><span>Orange almond cake</span><strong>A$9.00</strong></li></ul></div><div class="menu-face menu-coffee"><h3>Visit</h3><p>Brunswick East, Melbourne</p></div></div></div></div>
-      <div class="menu-controls" data-menu-controls hidden>
-        <button type="button" data-menu-prev aria-label="Previous page" disabled>Previous</button>
-        <button type="button" data-menu-next aria-label="Open menu">Open menu</button>
-        <span class="book-position" data-menu-position>Cover</span>
-        <p>Swipe or drag to turn pages · Prices in AUD</p>
-      </div>
       <p class="sr-only" role="status" data-menu-view-status></p>
     </div>
   </div>

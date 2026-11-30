@@ -41,6 +41,36 @@ async function run() {
       const position = page.locator('[data-menu-position]');
       const stage = page.locator('[data-menu-stage]');
       const finishTurn = () => page.locator(".turn-sheet").waitFor({state: "hidden"});
+      const jade = page.locator("[data-jade-surface]");
+      await page.waitForFunction(() => document.querySelector("[data-jade-surface]").dataset.loadedThrough === "60");
+      await next.press("Enter");
+      await page.waitForFunction(() => document.querySelector("[data-jade-surface]").dataset.frame === "24");
+      await jade.scrollIntoViewIfNeeded();
+      const jadeBox = await jade.boundingBox();
+      const start = {
+        x: Math.round(jadeBox.x + jadeBox.width * .75),
+        y: Math.round(jadeBox.y + jadeBox.height * .52),
+      };
+      const end = {x: start.x - Math.round(jadeBox.width * .24), y: start.y};
+      if (mobile) {
+        const connection = await page.context().newCDPSession(page);
+        await connection.send("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [start]});
+        await connection.send("Input.dispatchTouchEvent", {type: "touchMove", touchPoints: [end]});
+        await page.waitForFunction(() => Number(document.querySelector("[data-jade-surface]").dataset.frame) > 24);
+        await connection.send("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
+        await connection.detach();
+      } else {
+        await page.mouse.move(start.x, start.y);
+        await page.mouse.down();
+        await page.mouse.move(end.x, end.y, {steps: 6});
+        await page.waitForFunction(() => Number(document.querySelector("[data-jade-surface]").dataset.frame) > 24);
+        await page.mouse.up();
+      }
+      assert.equal(await position.textContent(), "2 / 2");
+      assert(await model.locator('[data-book-spread]:visible li').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 18));
+      await previous.press("Enter");
+      await previous.press("Enter");
+      assert.equal(await position.textContent(), "Cover");
       for (const slug of routes) {
         await page.locator(`[data-menu-choice="${slug}"]`).click();
         assert.equal(await model.getAttribute("data-menu-model"), slug);
@@ -84,7 +114,7 @@ async function run() {
       await next.press("Enter");
       await page.waitForFunction(() => document.querySelector("[data-menu-position]").textContent === "2 / 2");
       await finishTurn();
-      assert.equal(await page.locator(".studio img").count(), 0);
+      assert.equal(await page.locator(".studio img").count(), 1);
 
       for (const slug of routes) {
         await page.locator(`.project-${slug} a`).click();

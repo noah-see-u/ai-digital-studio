@@ -12,8 +12,9 @@ def bilingual(en, zh=""):
 
 def page(title, theme, body, description):
     prefix = "" if theme == "studio" else "../"
+    portfolio_css = '<link rel="stylesheet" href="assets/portfolio.css">' if theme == "studio" else ""
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/art.css"><script src="{prefix}assets/site.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{escape(description, quote=True)}"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/art.css">{portfolio_css}<script src="{prefix}assets/site.js" defer></script></head>
 <body class="{theme}">{body}</body></html>
 """
 
@@ -64,12 +65,26 @@ def restaurant(slug, d):
 
 def studio():
     cards = ""
+    layers = ""
     for slug, d in DATA.items():
+        layers += f'<img class="stage-photo stage-{slug}" src="assets/{slug}.jpg" alt="" width="1350" height="900">'
         title = bilingual(d["name"], d["local"]) if slug == "cha" else escape(d["name"])
-        cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><img src="assets/{slug}.jpg" alt="" width="1350" height="900"><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
+        cards += f"""<article class="project project-{slug}"><a href="{slug}/index.html"><div class="project-photo"><img src="assets/{slug}.jpg" alt="" width="1350" height="900" loading="lazy"></div><div class="project-copy"><p class="eyebrow">{d["place"]}</p><h3>{title}</h3><p>{d["kind"]}</p><span class="project-link">Open demo<span class="sr-only"> for {escape(d["name"])}</span></span></div></a></article>"""
     body = f"""
 <a class="skip" href="#main">Skip to content</a><header class="header"><div class="shell nav-wrap"><a class="brand" href="./index.html"><span class="studio-mark" aria-hidden="true">✳</span> AI Digital Studio</a><a class="studio-nav" href="#work">Selected work</a></div></header>
-<main id="main" class="shell"><section class="studio-intro"><div><p class="eyebrow">Hospitality web design</p><h1>Three places.<br><em>Three ways to welcome.</em></h1></div><p class="lead">Three interactive restaurant concepts from Kowloon, Tokyo and Melbourne. Explore their menus, visit pages and sample table enquiries.</p></section><section id="work" class="work"><h2 class="eyebrow work-label">Selected work</h2><div class="projects">{cards}</div></section></main>
+<main id="main">
+<section class="studio-stage">
+  <div class="shell studio-intro">
+    <div class="stage-copy">
+      <p class="eyebrow">Hospitality web design</p>
+      <h1>Three places.<br><em>Three ways<br>to welcome.</em></h1>
+      <p class="lead">Explore the menus and table enquiry demos for three restaurant concepts from Kowloon, Tokyo and Melbourne.</p>
+      <a class="stage-link" href="#work">Explore the demos</a>
+    </div>
+    <div class="stage-art" aria-hidden="true">{layers}</div>
+  </div>
+</section>
+<section id="work" class="work shell"><h2 class="eyebrow work-label">Selected work</h2><div class="projects">{cards}</div></section></main>
 <footer class="shell footer"><span>AI Digital Studio</span><span>Phase 1 Portfolio</span></footer>"""
     (SITE / "index.html").write_text(page("AI Digital Studio | Hospitality Website Portfolio", "studio", body, "Three working hospitality website demos by AI Digital Studio."))
 
